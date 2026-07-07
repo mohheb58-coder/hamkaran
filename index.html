@@ -40,6 +40,41 @@
     .count-box { text-align: center; padding: 10px; }
     .count-box .label { font-size: 12px; color: #667eea; font-weight: bold; margin-bottom: 5px; }
     .count-box .value { font-size: 24px; font-weight: bold; color: #333; }
+
+    /* ===== داشبورد حرفه‌ای پنل مدیر ===== */
+    .dashboard-page { padding: 30px 20px; min-height: 100vh; }
+    .dashboard-container { max-width: 1150px; margin: 0 auto; }
+    .dashboard-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+    .dashboard-topbar h1 { color: white; font-size: 26px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .dashboard-refresh { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 9px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.2s; }
+    .dashboard-refresh:hover { background: rgba(255,255,255,0.32); }
+    .stat-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); display: flex; align-items: center; gap: 14px; }
+    .stat-card .stat-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; flex-shrink: 0; }
+    .stat-card .stat-info .stat-value { font-size: 26px; font-weight: 800; color: #2d3748; line-height: 1.1; }
+    .stat-card .stat-info .stat-label { font-size: 12.5px; color: #718096; font-weight: 600; margin-top: 3px; }
+    .stat-icon.si-total { background: linear-gradient(135deg,#667eea,#764ba2); }
+    .stat-icon.si-male { background: linear-gradient(135deg,#4299e1,#3182ce); }
+    .stat-icon.si-female { background: linear-gradient(135deg,#ed64a6,#d53f8c); }
+    .stat-icon.si-official { background: linear-gradient(135deg,#48bb78,#38a169); }
+
+    .dashboard-panel { background: white; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); padding: 28px 30px; margin-bottom: 20px; }
+    .dashboard-panel-title { color: #4a5568; font-size: 14px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+    .action-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+    .action-card { border: none; border-radius: 16px; padding: 18px 12px; cursor: pointer; color: white; text-align: center; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: Vazirmatn, Tahoma, sans-serif; }
+    .action-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,0.2); }
+    .action-card i { font-size: 26px; }
+    .action-card .ac-title { font-size: 13.5px; font-weight: 700; }
+    .ac-new { background: linear-gradient(135deg,#48bb78,#38a169); }
+    .ac-list { background: linear-gradient(135deg,#ed8936,#dd6b20); }
+    .ac-generator { background: linear-gradient(135deg,#38a169,#2f855a); }
+    .ac-print { background: linear-gradient(135deg,#9f7aea,#805ad5); }
+    .ac-excel { background: linear-gradient(135deg,#27ae60,#219150); }
+    .ac-back { background: linear-gradient(135deg,#718096,#4a5568); }
+
+    .dashboard-search-input { width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px; margin-bottom: 16px; }
+    .dashboard-search-input:focus { outline: none; border-color: #667eea; }
     .search-input-wrapper input { width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px; margin-bottom: 20px; }
     .search-input-wrapper input:focus { outline: none; border-color: #667eea; }
     .search-results { max-height: 400px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 20px; }
@@ -55,6 +90,8 @@
     .btn-new { background: #48bb78; }
     .btn-print-all { background: #9f7aea; }
     .btn-staff-list { background: #ed8936; }
+    .btn-form-generator { background: #38a169; }
+    .btn-export-excel { background: #27ae60; }
     
     .form-page { padding: 30px 20px; }
     .form-container { background: white; border-radius: 15px; padding: 30px; max-width: 1000px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
@@ -130,7 +167,7 @@
     .field-checkbox-label.checked .check-icon svg { display: block; }
 
     /* جدول لیست */
-    .staff-table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid #e0e7ff; margin-bottom: 20px; }
+    .staff-table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; border-radius: 12px; border: 1px solid #e0e7ff; margin-bottom: 20px; }
     .staff-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .staff-table thead tr { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
     .staff-table thead th { padding: 12px 14px; text-align: right; font-weight: 600; font-size: 13px; white-space: nowrap; }
@@ -219,7 +256,127 @@
       .btn-group-search { flex-direction: column; }
       .fields-grid { grid-template-columns: repeat(2, 1fr); }
     }
-  </style>
+  
+
+    /* ===== استایل‌های ابزار تولید فرم انبوه (ابلاغ) - ادغام شده ===== */
+
+#formGeneratorPage * { box-sizing: border-box; font-family: 'B Nazanin', Tahoma, sans-serif; margin:0; padding:0; }
+#formGeneratorPage { background: #f0f4f8; padding: 20px; }
+#formGeneratorPage .container { max-width: 1500px; margin:0 auto; background:#fff; border-radius:28px; box-shadow:0 20px 40px rgba(0,0,0,0.1); padding:25px 30px; }
+#formGeneratorPage h1 { font-size:1.8rem; color:#1e3c72; border-right:6px solid #e67e22; padding-right:15px; margin-bottom:8px; }
+#formGeneratorPage .subtitle { color:#64748b; font-size:0.9rem; margin-bottom:20px; }
+#formGeneratorPage .row { display:flex; flex-wrap:wrap; gap:25px; margin-bottom:30px; }
+#formGeneratorPage .col { flex:1 1 340px; min-width:280px; }
+#formGeneratorPage label { font-weight:bold; color:#1f3a5f; display:block; margin:12px 0 4px; font-size:0.95rem; }
+#formGeneratorPage .field-group { background:#f8faff; border-radius:18px; padding:10px 14px 16px; margin-bottom:8px; border:1px solid #e2e8f0; display:flex; flex-wrap:nowrap; gap:6px; align-items:center; overflow-x:auto; -webkit-overflow-scrolling:touch; touch-action:pan-x; }
+#formGeneratorPage .field-group > * { flex-shrink:0; }
+#formGeneratorPage .field-group select, #formGeneratorPage .field-group input { padding:5px 10px; border:1px solid #d0d9e6; border-radius:12px; background:#fff; font-size:0.85rem; }
+#formGeneratorPage .field-group .field-source { flex:0 0 130px; }
+#formGeneratorPage .field-group .field-font { flex:0 0 115px; }
+#formGeneratorPage .field-group .field-align { flex:0 0 80px; }
+#formGeneratorPage .field-group .field-value { flex:0 0 100px; }
+#formGeneratorPage .field-group .field-start { flex:0 0 80px; }
+#formGeneratorPage .field-group::-webkit-scrollbar { height:6px; }
+#formGeneratorPage .field-group::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:10px; }
+#formGeneratorPage .field-group .coord-badge { background:#eef5fb; padding:4px 12px; border-radius:30px; font-size:0.7rem; color:#2c6e9e; cursor:pointer; border:1px dashed #2c6e9e; white-space:nowrap; }
+#formGeneratorPage .field-group .coord-badge.active { background:#dbeafe; border-style:solid; }
+#formGeneratorPage .field-group input[type="color"] { width:36px; padding:2px; }
+#formGeneratorPage .preview-wrapper { position:relative; margin-top:8px; border:2px solid #cbd5e1; border-radius:20px; overflow:hidden; background:#fafcff; }
+#formGeneratorPage .preview-wrapper img { width:100%; height:auto; display:block; }
+#formGeneratorPage .preview-overlay { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+#formGeneratorPage .preview-overlay .drag-item { position:absolute; cursor:grab; pointer-events:all; user-select:none; font-weight:bold; text-shadow:0 0 8px rgba(255,255,255,0.9), 0 0 3px rgba(255,255,255,0.9); padding:4px 8px; border-radius:8px; border:2px dashed transparent; transition:border-color 0.15s; white-space:nowrap; }
+#formGeneratorPage .preview-overlay .drag-item:hover { border-color:#2c6e9e; background:rgba(255,255,255,0.3); }
+#formGeneratorPage .preview-overlay .drag-item.dragging { cursor:grabbing; border-color:#e67e22; background:rgba(255,255,255,0.5); z-index:10; }
+#formGeneratorPage .preview-overlay .drag-item .item-label { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); font-size:0.55rem; background:rgba(0,0,0,0.7); color:#fff; padding:1px 8px; border-radius:10px; white-space:nowrap; pointer-events:none; opacity:0.8; }
+#formGeneratorPage .preview-overlay .drag-item .size-hint { position:absolute; top:100%; left:50%; transform:translateX(-50%); font-size:0.5rem; color:#666; background:rgba(255,255,255,0.8); padding:0 6px; border-radius:8px; pointer-events:none; white-space:nowrap; }
+#formGeneratorPage .preview-overlay .drag-item.wrap-box-active { border:2px dashed rgba(44,110,158,0.9); background:rgba(44,110,158,0.14); box-shadow:0 0 0 1px rgba(255,255,255,0.7); }
+#formGeneratorPage .preview-overlay .drag-item.wrap-box-active:hover { border-color:#e67e22; }
+#formGeneratorPage .preview-overlay .wrap-resize-handle { position:absolute; width:15px; height:15px; right:2px; bottom:2px; background:#2c6e9e; border:2px solid #fff; border-radius:50%; cursor:nwse-resize; pointer-events:all; box-shadow:0 1px 4px rgba(0,0,0,0.55); touch-action:none; z-index:6; }
+#formGeneratorPage .preview-overlay .wrap-resize-handle:hover, #formGeneratorPage .preview-overlay .wrap-resize-handle:active { background:#e67e22; }
+#formGeneratorPage .coord-status { font-size:0.8rem; color:#2c6e9e; padding:6px 0; }
+#formGeneratorPage .sig-settings { display:flex; gap:15px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+#formGeneratorPage .sig-settings input[type="range"] { width:150px; }
+#formGeneratorPage .sig-preview { max-height:60px; border:1px solid #ccc; border-radius:12px; }
+#formGeneratorPage .members-table { width:100%; min-width:920px; border-collapse:collapse; font-size:0.85rem; margin:10px 0; }
+#formGeneratorPage .members-table th { background:#2c5a7a; color:#fff; padding:8px 8px; text-align:center; position:sticky; top:0; white-space:nowrap; min-width:95px; }
+#formGeneratorPage .members-table td { border-bottom:1px solid #e2e8f0; padding:4px; text-align:center; vertical-align:middle; min-width:95px; }
+#formGeneratorPage .members-table td input { width:100%; min-width:78px; border:1px solid transparent; background:transparent; text-align:center; padding:5px 4px; border-radius:8px; font-size:0.85rem; box-sizing:border-box; }
+#formGeneratorPage .members-table th:first-child, #formGeneratorPage .members-table td:first-child { min-width:50px; width:50px; }
+#formGeneratorPage .members-table th:nth-child(2), #formGeneratorPage .members-table td:nth-child(2) { min-width:44px; width:44px; font-size:0.8rem; color:#94a3b8; }
+#formGeneratorPage .members-table th:last-child, #formGeneratorPage .members-table td:last-child { min-width:50px; width:50px; }
+#formGeneratorPage .members-table th.col-fixed { position:sticky; right:0; z-index:2; }
+#formGeneratorPage .members-table .col-move-btns { display:flex; gap:2px; justify-content:center; margin-top:2px; }
+#formGeneratorPage .members-table .col-move-btn { border:none; background:rgba(255,255,255,0.18); color:#fff; border-radius:5px; width:18px; height:16px; font-size:10px; line-height:1; cursor:pointer; padding:0; }
+#formGeneratorPage .members-table .col-move-btn:hover { background:rgba(255,255,255,0.35); }
+#formGeneratorPage .members-table .col-move-btn:disabled { opacity:0.3; cursor:default; }
+#formGeneratorPage .members-table .row-move-btns { display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:2px; }
+#formGeneratorPage .members-table .row-move-pair { display:flex; gap:2px; }
+#formGeneratorPage .members-table .row-move-btn { border:1px solid #cbd5e1; background:#f1f5f9; color:#475569; border-radius:4px; width:19px; height:17px; font-size:10px; line-height:1; cursor:pointer; padding:0; }
+#formGeneratorPage .members-table .row-move-btn:hover { background:#e2e8f0; }
+#formGeneratorPage .members-table .row-move-btn:disabled { opacity:0.3; cursor:default; }
+#formGeneratorPage .members-table .row-num { font-size:0.75rem; color:#94a3b8; }
+#formGeneratorPage .members-table td input:hover, #formGeneratorPage .members-table td input:focus { border-color:#cbd5e1; background:#fff; outline:none; }
+#formGeneratorPage .members-table input[type="checkbox"] { width:18px; height:18px; cursor:pointer; }
+#formGeneratorPage .badge { background:#dbeafe; color:#1e3c72; padding:2px 16px; border-radius:30px; font-size:0.8rem; }
+#formGeneratorPage .actions { display:flex; flex-wrap:wrap; gap:14px; margin:20px 0; }
+#formGeneratorPage .btn { background:#ecf0f1; border:none; padding:10px 28px; border-radius:40px; font-weight:bold; font-size:0.95rem; cursor:pointer; transition:0.2s; display:inline-flex; align-items:center; gap:8px; }
+#formGeneratorPage .btn-primary { background:#2c6e9e; color:#fff; }
+#formGeneratorPage .btn-primary:hover { background:#1f4f73; }
+#formGeneratorPage .btn-success { background:#27ae60; color:#fff; }
+#formGeneratorPage .btn-success:hover { background:#1e8c4d; }
+#formGeneratorPage .btn-outline { background:transparent; border:1.5px solid #2c6e9e; color:#2c6e9e; }
+#formGeneratorPage .btn-outline:hover { background:#eef5fb; }
+#formGeneratorPage .btn-danger { background:#e74c3c; color:#fff; }
+#formGeneratorPage .btn-danger:hover { background:#c0392b; }
+#formGeneratorPage .btn-sm { padding:4px 14px; font-size:0.75rem; border-radius:30px; border:none; cursor:pointer; }
+#formGeneratorPage .btn-edit { background:#f39c12; color:#fff; }
+#formGeneratorPage .btn-edit:hover { background:#d68910; }
+#formGeneratorPage .btn-del { background:#e74c3c; color:#fff; }
+#formGeneratorPage .btn-del:hover { background:#c0392b; }
+#formGeneratorPage .clear-btn { background:none; border:none; color:#e74c3c; cursor:pointer; font-size:0.8rem; text-decoration:underline; }
+#formGeneratorPage .output-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:25px; margin-top:20px; }
+#formGeneratorPage .form-card { background:#fafcff; border:1px solid #e2e8f0; border-radius:20px; padding:14px; text-align:center; transition:0.2s; }
+#formGeneratorPage .form-card:hover { box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+#formGeneratorPage .form-card img { width:100%; border-radius:12px; border:1px solid #e2e8f0; }
+#formGeneratorPage .form-card .name-label { font-weight:bold; color:#1e3c72; margin:6px 0; }
+#formGeneratorPage .form-card .btn-sm { margin:3px 3px; padding:5px 16px; border-radius:30px; border:none; font-size:0.75rem; cursor:pointer; background:#2c6e9e; color:#fff; }
+#formGeneratorPage .form-card .btn-sm.print { background:#6c7a89; }
+#formGeneratorPage .flex-between { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+#formGeneratorPage .mt-10 { margin-top:10px; }
+#formGeneratorPage .empty-msg { color:#94a3b8; text-align:center; padding:40px 0; }
+#formGeneratorPage .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center; padding:20px; }
+#formGeneratorPage .modal-box { background:#fff; border-radius:28px; padding:30px; max-width:520px; width:100%; max-height:90vh; overflow-y:auto; }
+#formGeneratorPage .modal-box.wide { max-width:700px; }
+#formGeneratorPage .modal-box h3 { margin-bottom:20px; color:#1e3c72; }
+#formGeneratorPage .modal-box .field { margin-bottom:12px; }
+#formGeneratorPage .modal-box .field label { font-weight:bold; font-size:0.85rem; margin-bottom:2px; }
+#formGeneratorPage .modal-box .field input { width:100%; padding:10px 14px; border:1px solid #d0d9e6; border-radius:14px; font-size:0.95rem; }
+#formGeneratorPage .modal-box .actions { justify-content:center; margin-top:20px; }
+#formGeneratorPage .modal-box img.preview-img { max-width:100%; border-radius:14px; border:1px solid #e2e8f0; }
+#formGeneratorPage .instruction-box { background:#fef9e6; border-right:4px solid #f1c40f; padding:10px 16px; border-radius:12px; margin:8px 0; font-size:0.85rem; color:#5d4e2a; }
+#formGeneratorPage .custom-field-chip { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1.5px solid #f1c40f; border-radius:30px; padding:5px 8px 5px 14px; font-size:0.78rem; font-weight:bold; color:#5d4e2a; }
+#formGeneratorPage .custom-field-chip button { background:#e74c3c; color:#fff; border:none; width:18px; height:18px; border-radius:50%; cursor:pointer; font-size:0.65rem; line-height:1; display:flex; align-items:center; justify-content:center; }
+#formGeneratorPage .custom-field-chip button:hover { background:#c0392b; }
+#formGeneratorPage .employee-table-scroll { max-height:350px; overflow-y:auto; overflow-x:auto; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; overscroll-behavior:contain; border:1px solid #e2e8f0; border-radius:16px; padding:6px; }
+#formGeneratorPage .template-bar { background:#eef5fb; border-radius:18px; padding:14px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:20px; }
+#formGeneratorPage .template-bar select { padding:8px 14px; border-radius:14px; border:1px solid #d0d9e6; font-size:0.9rem; min-width:180px; }
+#formGeneratorPage .save-indicator { font-size:0.75rem; color:#27ae60; opacity:0; transition:opacity 0.3s; }
+#formGeneratorPage .save-indicator.show { opacity:1; }
+#formGeneratorPage .search-box { padding:8px 14px; border-radius:30px; border:1px solid #d0d9e6; width:220px; font-size:0.85rem; }
+#formGeneratorPage .toolbar-line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; }
+#formGeneratorPage .type-toggle { display:flex; gap:0; border-radius:30px; overflow:hidden; border:1.5px solid #2c6e9e; }
+#formGeneratorPage .type-toggle button { border:none; background:#fff; color:#2c6e9e; padding:7px 18px; font-size:0.8rem; font-weight:bold; cursor:pointer; }
+#formGeneratorPage .type-toggle button.active { background:#2c6e9e; color:#fff; }
+#formGeneratorPage .table-config-panel { background:#f8faff; border-radius:18px; padding:14px; border:1px solid #e2e8f0; margin-bottom:10px; }
+#formGeneratorPage .table-config-panel .cfg-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+#formGeneratorPage .table-config-panel .cfg-row label { margin:0; font-size:0.8rem; white-space:nowrap; }
+#formGeneratorPage .table-config-panel .cfg-row input { width:80px; padding:6px 10px; border-radius:10px; border:1px solid #d0d9e6; font-size:0.85rem; }
+#formGeneratorPage .row-guide-line { position:absolute; left:0; width:100%; height:1px; background:rgba(230,126,34,0.5); pointer-events:none; }
+#formGeneratorPage .row-guide-line .rn { position:absolute; right:2px; top:-14px; font-size:0.55rem; background:rgba(230,126,34,0.75); color:#fff; padding:0 5px; border-radius:6px; }
+#formGeneratorPage .calibrate-active { outline:3px solid #e67e22 !important; }
+@media (max-width:700px) { #formGeneratorPage .container { padding:16px; } #formGeneratorPage .row { gap:16px; } #formGeneratorPage .search-box {width:100%;} }
+
+</style>
 </head>
 <body>
   <!-- صفحه اصلی -->
@@ -249,31 +406,107 @@
   </div>
 
   <!-- صفحه جستجو -->
-  <div id="searchPage" class="page search-page">
-    <div class="search-container">
-      <h1><i class="fas fa-search"></i> جستجوی پرسنل</h1>
-      <div class="result-summary">
-        <div class="row text-center">
-          <div class="col-6 count-box">
-            <div class="label">کل پرسنل</div>
-            <div class="value"><span id="totalCountSearch">0</span></div>
-          </div>
-          <div class="col-6 count-box">
-            <div class="label">نتایج جستجو</div>
-            <div class="value"><span id="searchResultCount">0</span></div>
-          </div>
+  <div id="searchPage" class="page dashboard-page">
+    <div class="dashboard-container">
+      <div class="dashboard-topbar">
+        <h1><i class="fas fa-chart-line"></i> داشبورد مدیریت پرسنل</h1>
+        <button class="dashboard-refresh" onclick="loadAllData(); showToast('اطلاعات به‌روزرسانی شد','success');"><i class="fas fa-sync"></i> به‌روزرسانی</button>
+      </div>
+
+      <div class="stat-cards-grid">
+        <div class="stat-card">
+          <div class="stat-icon si-total"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statTotal">۰</div><div class="stat-label">کل پرسنل</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-male"><i class="fas fa-male"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statMale">۰</div><div class="stat-label">آقایان</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-female"><i class="fas fa-female"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statFemale">۰</div><div class="stat-label">خانم‌ها</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-official"><i class="fas fa-id-badge"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statOfficial">۰</div><div class="stat-label">استخدام رسمی</div></div>
         </div>
       </div>
-      <div class="search-input-wrapper">
-        <input type="text" id="searchInput" placeholder="جستجو با نام، نام خانوادگی، کد پرسنلی یا کد ملی...">
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-title"><i class="fas fa-bolt"></i> دسترسی سریع</div>
+        <div class="action-cards-grid">
+          <button class="action-card ac-new" onclick="newRecord()"><i class="fas fa-user-plus"></i><span class="ac-title">ثبت جدید</span></button>
+          <button class="action-card ac-list" onclick="showStaffList()"><i class="fas fa-list"></i><span class="ac-title">لیست همکاران</span></button>
+          <button class="action-card ac-generator" onclick="showFormGeneratorPage()"><i class="fas fa-file-signature"></i><span class="ac-title">تولید فرم‌های انبوه (ابلاغ)</span></button>
+          <button class="action-card ac-print" onclick="printAllForms()"><i class="fas fa-print"></i><span class="ac-title">چاپ کلی فرم‌ها</span></button>
+          <button class="action-card ac-excel" onclick="exportStaffListExcel()"><i class="fas fa-file-excel"></i><span class="ac-title">خروجی اکسل</span></button>
+          <button class="action-card ac-settings" onclick="showFieldSettingsPage()"><i class="fas fa-sliders-h"></i><span class="ac-title">تنظیمات فیلدهای فرم</span></button>
+          <button class="action-card ac-back" onclick="backToPasswordPage()"><i class="fas fa-arrow-right"></i><span class="ac-title">بازگشت</span></button>
+        </div>
       </div>
-      <div id="searchResults" class="search-results"></div>
-      <div class="btn-group-search">
-        <button class="btn-search" onclick="performSearch()"><i class="fas fa-search"></i> جستجو</button>
-        <button class="btn-new" onclick="newRecord()"><i class="fas fa-plus"></i> ثبت جدید</button>
-        <button class="btn-staff-list" onclick="showStaffList()"><i class="fas fa-list"></i> لیست همکاران</button>
-        <button class="btn-print-all" onclick="printAllForms()"><i class="fas fa-print"></i> چاپ کلی فرم‌ها</button>
-        <button class="btn-back" onclick="backToPasswordPage()"><i class="fas fa-arrow-right"></i> بازگشت</button>
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-title"><i class="fas fa-search"></i> جستجوی پرسنل</div>
+        <div class="result-summary">
+          <div class="row text-center">
+            <div class="col-6 count-box">
+              <div class="label">کل پرسنل</div>
+              <div class="value"><span id="totalCountSearch">0</span></div>
+            </div>
+            <div class="col-6 count-box">
+              <div class="label">نتایج جستجو</div>
+              <div class="value"><span id="searchResultCount">0</span></div>
+            </div>
+          </div>
+        </div>
+        <input type="text" id="searchInput" class="dashboard-search-input" placeholder="جستجو با نام، نام خانوادگی، کد پرسنلی یا کد ملی...">
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== صفحه تنظیمات فیلدهای فرم ===== -->
+  <div id="fieldSettingsPage" class="page dashboard-page">
+    <div class="dashboard-container">
+      <div class="dashboard-topbar">
+        <h1><i class="fas fa-sliders-h"></i> تنظیمات فیلدهای فرم</h1>
+        <button class="dashboard-refresh" onclick="backToSearch()"><i class="fas fa-arrow-right"></i> بازگشت</button>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-title"><i class="fas fa-list-check"></i> اجباری‌کردن فیلدهای موجود</div>
+        <p style="color:#718096; font-size:0.85rem; margin-bottom:10px;">هر فیلدی که تیک «اجباری» آن روشن باشد، در فرم معلم و فرم مدیر باید حتماً پر شود.</p>
+        <div id="builtinFieldsList"></div>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-title"><i class="fas fa-plus-circle"></i> افزودن فیلد دلخواه جدید</div>
+        <div class="form-group-row">
+          <div><label class="form-label">نام فیلد</label><input type="text" class="form-control" id="newFieldLabelInput" placeholder="مثلاً: گروه خونی"></div>
+          <div><label class="form-label">نوع فیلد</label>
+            <select class="form-select" id="newFieldTypeSelect">
+              <option value="text">متنی</option>
+              <option value="number">عددی</option>
+              <option value="date">تاریخ</option>
+              <option value="select">انتخابی (لیست)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem;">
+              <input type="checkbox" id="newFieldRequiredCheckbox" style="width:18px; height:18px;"> اجباری باشد
+            </label>
+          </div>
+        </div>
+        <div class="form-group-row" id="newFieldOptionsRow" style="display:none;">
+          <div style="grid-column: 1/-1;"><label class="form-label">گزینه‌ها (هر گزینه در یک خط یا با کاما جدا شود)</label><textarea class="form-control" id="newFieldOptionsInput" rows="2" placeholder="مثال:&#10;A+&#10;A-&#10;B+"></textarea></div>
+        </div>
+        <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="addCustomStaffField()"><i class="fas fa-plus"></i> افزودن فیلد</button>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-title"><i class="fas fa-tags"></i> فیلدهای دلخواه موجود</div>
+        <div id="customStaffFieldsList"></div>
+        <p style="color:#a0aec0; font-size:0.75rem; margin-top:10px;">توجه: چون اطلاعات از طریق آدرس (GET) به گوگل‌شیت ارسال می‌شود، برای اینکه مقدار فیلد دلخواه در گوگل‌شیت هم ذخیره شود، باید ستونی هم‌نام آن در شیت/اسکریپت گوگل هم اضافه شود؛ در غیر این صورت مقدار فقط لحظه‌ای ارسال می‌شود و در شیت ذخیره نخواهد شد.</p>
       </div>
     </div>
   </div>
@@ -334,6 +567,9 @@
         <button class="btn-list-action btn-list-print" onclick="printStaffList()">
           <i class="fas fa-print"></i> چاپ لیست
         </button>
+        <button class="btn-list-action btn-export-excel" onclick="exportStaffListExcel()">
+          <i class="fas fa-file-excel"></i> خروجی اکسل
+        </button>
         <button class="btn-list-action btn-list-back" onclick="backToSearch()">
           <i class="fas fa-arrow-right"></i> بازگشت به جستجو
         </button>
@@ -375,6 +611,15 @@
       <form id="teacherForm" onsubmit="submitTeacherForm(event)">
         <div class="card-section">
           <div class="section-title"><i class="fas fa-user"></i> مشخصات هویتی</div>
+          <div class="form-group-row" style="align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <img id="teacherPhotoPreview" src="" alt="" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid #e2e8f0; background:#f1f5f9; display:none;">
+              <div>
+                <label class="form-label" style="display:block; margin-bottom:4px;">📷 عکس پرسنلی</label>
+                <input type="file" accept="image/*" class="form-control" id="teacherPhotoInput" onchange="handlePhotoSelect(this, 'teacherForm')" style="max-width:220px;">
+              </div>
+            </div>
+          </div>
           <div class="form-group-row">
             <div><label class="form-label">نام</label><input type="text" class="form-control" name="firstName" required></div>
             <div><label class="form-label">نام خانوادگی</label><input type="text" class="form-control" name="lastName" required></div>
@@ -441,6 +686,10 @@
           <div class="form-group-row">
             <div style="grid-column: 1/-1;"><label class="form-label">آدرس</label><textarea class="form-control" name="address" rows="3"></textarea></div>
           </div>
+        </div>
+        <div class="card-section">
+          <div class="section-title"><i class="fas fa-tags"></i> فیلدهای دلخواه</div>
+          <div class="form-group-row" id="teacherCustomFieldsContainer"></div>
         </div>
         <div class="buttons-group">
           <button type="submit" class="btn-custom btn-save"><i class="fas fa-save"></i> ثبت</button>
@@ -473,6 +722,15 @@
       <form id="adminForm" onsubmit="submitAdminForm(event)">
         <div class="card-section">
           <div class="section-title"><i class="fas fa-user"></i> مشخصات هویتی</div>
+          <div class="form-group-row" style="align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <img id="adminPhotoPreview" src="" alt="" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid #e2e8f0; background:#f1f5f9; display:none;">
+              <div>
+                <label class="form-label" style="display:block; margin-bottom:4px;">📷 عکس پرسنلی</label>
+                <input type="file" accept="image/*" class="form-control" id="adminPhotoInput" onchange="handlePhotoSelect(this, 'adminForm')" style="max-width:220px;">
+              </div>
+            </div>
+          </div>
           <div class="form-group-row">
             <div><label class="form-label">نام</label><input type="text" class="form-control" name="firstName" required></div>
             <div><label class="form-label">نام خانوادگی</label><input type="text" class="form-control" name="lastName" required></div>
@@ -540,6 +798,10 @@
             <div style="grid-column: 1/-1;"><label class="form-label">آدرس</label><textarea class="form-control" name="address" rows="3"></textarea></div>
           </div>
         </div>
+        <div class="card-section">
+          <div class="section-title"><i class="fas fa-tags"></i> فیلدهای دلخواه</div>
+          <div class="form-group-row" id="adminCustomFieldsContainer"></div>
+        </div>
         <div class="buttons-group">
           <button type="submit" class="btn-custom btn-save"><i class="fas fa-save"></i> ذخیره</button>
           <button type="button" class="btn-custom btn-edit" onclick="editRecord()"><i class="fas fa-edit"></i> ویرایش</button>
@@ -559,8 +821,217 @@
     </div>
   </div>
 
+  <div id="formGeneratorPage" class="page">
+<div class="container">
+    <div class="flex-between">
+        <div>
+            <h1>📋 سامانه جامع تولید ابلاغ و فرم‌های انبوه</h1>
+            <div class="subtitle">نسخه ۲ — چند قالب، ذخیره خودکار، ورود/خروج اکسل، تاریخ و شماره خودکار</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;"><span class="save-indicator" id="saveIndicator">✅ ذخیره شد</span><button class="btn btn-outline" onclick="backToSearchFromFormGenerator()">🔙 بازگشت به پنل مدیر</button></div>
+    </div>
+
+    <div class="instruction-box">
+        💡 <strong>راهنما:</strong> برای هر نوع فرم (مثلاً ابلاغ، گواهی، معرفی‌نامه) یک «قالب» جدا بسازید. هر قالب تصویر، فیلدها و مهر مخصوص خودش را دارد. لیست همکاران بین همه قالب‌ها مشترک است.
+        <br>روی تصویر: <strong>کشیدن</strong> = جابجایی • <strong>اسکرول ماوس</strong> = تغییر اندازه قلم/مهر • <strong>کلیک راست</strong> = حذف موقعیت.
+        <br>📱 در گوشی: <strong>کشیدن با یک انگشت</strong> = جابجایی موقعیت (برای مهر هم همینطور) • <strong>پینچ با دو انگشت</strong> = تغییر اندازه قلم/مهر.
+    </div>
+
+    <!-- نوار مدیریت قالب‌ها -->
+    <div class="template-bar">
+        <label style="margin:0;">📁 قالب فعال:</label>
+        <select id="templateSelect"></select>
+        <button class="btn btn-outline" id="renameTemplateBtn" style="font-size:0.8rem; padding:6px 16px;">✏️ تغییرنام</button>
+        <button class="btn btn-outline" id="addTemplateBtn" style="font-size:0.8rem; padding:6px 16px;">➕ قالب جدید</button>
+        <button class="btn btn-outline" id="duplicateTemplateBtn" style="font-size:0.8rem; padding:6px 16px;">📄 کپی قالب</button>
+        <button class="btn btn-outline" id="deleteTemplateBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e74c3c; color:#e74c3c;">🗑️ حذف قالب</button>
+        <div class="type-toggle">
+            <button id="typeSingleBtn" class="active" type="button">📄 تکی (یک فرم برای هر نفر)</button>
+            <button id="typeTableBtn" type="button">📊 جدولی (همه در یک صفحه)</button>
+        </div>
+        <span style="flex:1;"></span>
+        <button class="btn btn-outline" id="exportBackupBtn" style="font-size:0.8rem; padding:6px 16px;">💾 پشتیبان‌گیری کامل</button>
+        <button class="btn btn-outline" id="importBackupBtn" style="font-size:0.8rem; padding:6px 16px;">📂 بازیابی پشتیبان</button>
+        <input type="file" id="importBackupInput" accept=".json" style="display:none;" />
+    </div>
+
+    <div class="row">
+        <!-- ستون تصویر -->
+        <div class="col">
+            <label>🖼️ تصویر قالب فرم</label>
+            <input type="file" id="templateImageInput" accept="image/*" />
+            <div class="preview-wrapper" id="previewWrapper">
+                <img id="templatePreview" alt="پیش‌نمایش" style="display:none;" />
+                <div class="preview-overlay" id="previewOverlay"></div>
+                <div class="hint" id="previewHint" style="padding:60px 20px; text-align:center; color:#94a3b8; font-size:0.95rem;">
+                    تصویر را بارگذاری کنید تا ویرایشگر فعال شود
+                </div>
+            </div>
+            <div id="coordStatus" class="coord-status">وضعیت: تصویر بارگذاری نشده</div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-outline" id="resetCoordsBtn" style="font-size:0.8rem;">🔄 بازنشانی همه موقعیت‌ها</button>
+                <button class="btn btn-outline" id="clearImageBtn" style="font-size:0.8rem; border-color:#e74c3c; color:#e74c3c;">🗑️ حذف تصویر</button>
+            </div>
+        </div>
+
+        <!-- ستون تنظیم فیلدها و مهر -->
+        <div class="col">
+            <div id="singleFieldsPanel">
+                <label>📌 فیلدهای قابل درج (حداقل ۱ فیلد)</label>
+                <div id="fieldsContainer"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                    <button class="btn btn-outline" id="addFieldBtn" style="font-size:0.8rem; padding:6px 16px;">➕ افزودن فیلد</button>
+                    <button class="btn btn-outline" id="removeFieldBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e74c3c; color:#e74c3c;">➖ حذف آخرین</button>
+                </div>
+            </div>
+
+            <div id="tableColumnsPanel" style="display:none;">
+                <label>📊 تنظیمات جدول</label>
+                <div class="table-config-panel">
+                    <div class="cfg-row">
+                        <label>تعداد ردیف در هر صفحه:</label>
+                        <input type="number" id="tblNumRows" min="1" value="26" />
+                        <label>شماره شروع ردیف:</label>
+                        <input type="number" id="tblStartRow" min="1" value="1" />
+                    </div>
+                    <div class="cfg-row">
+                        <label>ارتفاع هر ردیف (px):</label>
+                        <input type="number" id="tblRowHeight" min="5" value="40" />
+                        <button class="btn btn-outline" id="calibrateRowHeightBtn" style="font-size:0.75rem; padding:5px 14px;">📏 کالیبره با کلیک (۲ ردیف پشت‌سرهم)</button>
+                        <span id="calibrateStatus" style="font-size:0.75rem; color:#e67e22;"></span>
+                    </div>
+                </div>
+                <label>📌 ستون‌های جدول</label>
+                <div id="columnsContainer"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                    <button class="btn btn-outline" id="addColumnBtn" style="font-size:0.8rem; padding:6px 16px;">➕ افزودن ستون</button>
+                    <button class="btn btn-outline" id="removeColumnBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e74c3c; color:#e74c3c;">➖ حذف آخرین</button>
+                </div>
+                <div class="instruction-box">💡 برای هر ستون، فقط موقعیت آن در <strong>ردیف اول</strong> جدول را با کلیک مشخص کنید. بقیه ردیف‌ها با «ارتفاع ردیف» خودکار محاسبه می‌شوند و به‌صورت خطوط راهنما نمایش داده می‌شوند.</div>
+
+                <label style="margin-top:18px;">🏷️ فیلدهای ثابت صفحه (یک‌بار نوشته می‌شود، تکرار نمی‌شود — مثل نام مدرسه)</label>
+                <div id="fixedFieldsContainer"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                    <button class="btn btn-outline" id="addFixedFieldBtn" style="font-size:0.8rem; padding:6px 16px;">➕ افزودن فیلد ثابت</button>
+                    <button class="btn btn-outline" id="removeFixedFieldBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e74c3c; color:#e74c3c;">➖ حذف آخرین</button>
+                </div>
+                <div class="instruction-box">💡 بعد از تنظیم موقعیت همه‌ی ستون‌ها، کلیک‌های بعدی روی تصویر به فیلدهای ثابت اختصاص پیدا می‌کند.</div>
+            </div>
+
+            <label style="margin-top:18px;">🖼️ تصویر مهر / امضا</label>
+            <input type="file" id="signatureImageInput" accept="image/*" />
+            <div class="sig-settings">
+                <img id="signaturePreview" class="sig-preview" style="display:none;" alt="پیش‌نمایش مهر" />
+                <button class="btn btn-outline" id="clearSigBtn" style="font-size:0.7rem; padding:4px 12px;">🗑️ حذف</button>
+            </div>
+            <div class="sig-settings">
+                <label style="margin:0;">اندازه مهر:</label>
+                <input type="range" id="sigSizeSlider" min="20" max="300" value="100" step="5" />
+                <span id="sigSizeLabel">100%</span>
+            </div>
+            <div style="margin-top:6px;">
+                <span class="coord-badge" id="sigCoordBadge" style="cursor:pointer;">موقعیت مهر: تنظیم نشده</span>
+                <button class="clear-btn" id="resetSigPosBtn" style="font-size:0.7rem;">حذف موقعیت</button>
+            </div>
+            <div style="margin-top:12px;">
+                <label>📝 متن نمونه برای پیش‌نمایش (برای فیلد «مقدار ثابت»)</label>
+                <input type="text" id="sampleText" value="نمونه متن" style="width:100%; padding:8px 14px; border-radius:14px; border:1px solid #d0d9e6;" />
+            </div>
+        </div>
+    </div>
+
+    <!-- لیست همکاران -->
+    <div class="row">
+        <div class="col" style="flex:2;">
+            <div class="flex-between">
+                <label style="margin:0;">👥 لیست همکاران (با تیک انتخاب کنید)</label>
+                <div>
+                    <span class="badge" id="selectedCount">۰ نفر انتخاب شده</span>
+                </div>
+            </div>
+            <div class="toolbar-line mt-10">
+                <input type="text" id="employeeSearch" class="search-box" placeholder="🔍 جستجو در همه فیلدها (نام، کد ملی، سمت، یادداشت، فیلدهای دلخواه و ...)" />
+                <button class="btn btn-outline" id="selectAllBtn" style="font-size:0.75rem; padding:5px 14px;">✅ انتخاب همه</button>
+                <button class="btn btn-outline" id="deselectAllBtn" style="font-size:0.75rem; padding:5px 14px;">❌ لغو همه</button>
+                <button class="btn btn-outline" id="addEmployeeRowBtn" style="font-size:0.75rem; padding:5px 14px;">➕ ردیف جدید</button>
+                <button class="btn btn-outline" id="addCustomFieldBtn" style="font-size:0.75rem; padding:5px 14px;">🏷️ افزودن فیلد جدید (مثل تاریخ تولد، سابقه)</button>
+                <button class="btn btn-outline" id="syncFromStaffBtn" style="font-size:0.75rem; padding:5px 14px; border-color:#48bb78; color:#2f855a;">📥 دریافت از پنل همکاران</button>
+                <button class="btn btn-outline" id="importExcelBtn" style="font-size:0.75rem; padding:5px 14px;">📥 ورود از اکسل</button>
+                <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+                <button class="btn btn-outline" id="exportExcelBtn" style="font-size:0.75rem; padding:5px 14px;">📤 خروجی اکسل</button>
+            </div>
+            <div id="customFieldsChipsRow" style="display:none; margin-bottom:10px; background:#fef9e6; border:1px solid #f1c40f; border-radius:14px; padding:8px 14px;">
+                <button type="button" id="customFieldsToggleBtn" style="background:none; border:none; cursor:pointer; width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:bold; color:#5d4e2a; padding:4px 0;">
+                    <span>🏷️ فیلدهای دلخواه (<span id="customFieldsCountLabel">۰</span>) — برای مشاهده و حذف بزنید</span>
+                    <span id="customFieldsChevron">▾</span>
+                </button>
+                <div id="customFieldsChipsContainer" style="display:none; flex-wrap:wrap; gap:8px; padding-top:8px;"></div>
+            </div>
+            <div class="employee-table-scroll">
+                <table class="members-table" id="membersTable">
+                    <thead><tr id="membersHeaderRow"></tr></thead>
+                    <tbody id="membersBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- دکمه‌های اصلی -->
+    <div class="actions">
+        <button class="btn btn-outline" id="previewOneBtn">👁️ پیش‌نمایش یک نفر</button>
+        <button class="btn btn-primary" id="generateBtn">⚡ تولید فرم‌ها</button>
+        <button class="btn btn-success" id="downloadAllBtn">📥 دانلود همه (ZIP)</button>
+        <button class="btn btn-outline" id="downloadAllPdfBtn">📕 دانلود همه (PDF یکجا)</button>
+        <button class="btn btn-outline" id="printAllBtn">🖨️ چاپ همه</button>
+        <button class="btn btn-outline" id="clearOutputBtn" style="border-color:#e74c3c; color:#e74c3c;">🗑️ پاک کردن خروجی</button>
+    </div>
+
+    <!-- خروجی -->
+    <div class="output-area">
+        <div class="flex-between">
+            <h3 style="color:#1e3c72;">📄 فرم‌های تولید شده</h3>
+            <span class="badge" id="generatedCount">۰ فرم</span>
+        </div>
+        <div id="outputGrid" class="output-grid"></div>
+        <div id="emptyOutputMsg" class="empty-msg">هنوز فرمی تولید نشده است.</div>
+    </div>
+</div>
+
+<!-- مودال تغییرنام قالب -->
+<div class="modal-overlay" id="renameModal">
+    <div class="modal-box">
+        <h3>✏️ تغییر نام قالب</h3>
+        <div class="field"><label>نام قالب</label><input type="text" id="renameInput" /></div>
+        <div class="actions">
+            <button class="btn btn-primary" id="renameSaveBtn">ذخیره</button>
+            <button class="btn btn-outline" id="renameCancelBtn">انصراف</button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال پیش‌نمایش یک نفر -->
+<div class="modal-overlay" id="previewModal">
+    <div class="modal-box wide">
+        <h3>👁️ پیش‌نمایش فرم</h3>
+        <div class="field">
+            <label>انتخاب همکار برای پیش‌نمایش</label>
+            <select id="previewEmployeeSelect" style="width:100%; padding:8px 14px; border-radius:14px; border:1px solid #d0d9e6;"></select>
+        </div>
+        <div id="previewImgContainer" style="text-align:center; margin-top:14px;"></div>
+        <div class="actions">
+            <button class="btn btn-outline" id="previewCloseBtn">بستن</button>
+        </div>
+    </div>
+</div>
+
+
+</div>
+
   <div id="toastArea" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -595,6 +1066,271 @@
       { key: 'dutyType',        label: 'نوع اشتغال',          checked: false },
       { key: 'fatherName',      label: 'نام پدر',              checked: false },
     ];
+
+    // =====================================================================
+    // عکس پرسنلی همکاران (ذخیره محلی در همین مرورگر، جدا از گوگل‌شیت)
+    // نکته مهم: چون ثبت اطلاعات از طریق آدرس (GET) به گوگل‌اسکریپت ارسال می‌شود،
+    // عکس نمی‌تواند مثل بقیه فیلدها به شیت گوگل فرستاده شود (حجمش خیلی زیاد است).
+    // به همین دلیل عکس فقط در همین مرورگر/دستگاه ذخیره و نمایش داده می‌شود.
+    // =====================================================================
+    const PHOTO_STORAGE_PREFIX = 'staffPhoto_';
+    let _pendingPhotoDataUrl = { teacherForm: null, adminForm: null };
+
+    function photoKeyFor(record) {
+        const code = (record.personnelCode || '').toString().trim();
+        const nid = (record.nationalId || '').toString().trim();
+        const key = code || nid;
+        return key ? PHOTO_STORAGE_PREFIX + key : null;
+    }
+
+    function savePhotoForRecord(record, dataUrl) {
+        const key = photoKeyFor(record);
+        if (!key) return;
+        try {
+            if (dataUrl) localStorage.setItem(key, dataUrl);
+            else localStorage.removeItem(key);
+        } catch (e) { console.warn('ذخیره عکس ناموفق بود (فضای مرورگر پر است):', e); }
+    }
+
+    function getPhotoForRecord(record) {
+        const key = photoKeyFor(record);
+        if (!key) return null;
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function handlePhotoSelect(inputEl, formId) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const img = new Image();
+            img.onload = function() {
+                // کوچک‌کردن عکس برای اینکه حجمش در حافظه مرورگر مناسب بماند
+                const maxSize = 300;
+                let { width, height } = img;
+                if (width > height && width > maxSize) { height = Math.round(height * maxSize / width); width = maxSize; }
+                else if (height > maxSize) { width = Math.round(width * maxSize / height); height = maxSize; }
+                const canvas = document.createElement('canvas');
+                canvas.width = width; canvas.height = height;
+                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                _pendingPhotoDataUrl[formId] = dataUrl;
+                const preview = document.getElementById(formId === 'teacherForm' ? 'teacherPhotoPreview' : 'adminPhotoPreview');
+                preview.src = dataUrl;
+                preview.style.display = 'inline-block';
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function resetPhotoPreview(formId) {
+        _pendingPhotoDataUrl[formId] = null;
+        const preview = document.getElementById(formId === 'teacherForm' ? 'teacherPhotoPreview' : 'adminPhotoPreview');
+        if (preview) { preview.src = ''; preview.style.display = 'none'; }
+        const input = document.getElementById(formId === 'teacherForm' ? 'teacherPhotoInput' : 'adminPhotoInput');
+        if (input) input.value = '';
+    }
+
+    function loadPhotoPreviewForForm(formId, record) {
+        const existing = getPhotoForRecord(record);
+        const preview = document.getElementById(formId === 'teacherForm' ? 'teacherPhotoPreview' : 'adminPhotoPreview');
+        _pendingPhotoDataUrl[formId] = null;
+        if (existing && preview) { preview.src = existing; preview.style.display = 'inline-block'; }
+        else if (preview) { preview.src = ''; preview.style.display = 'none'; }
+    }
+
+    // =====================================================================
+    // مدیریت فیلدهای فرم پرسنلی (اجباری‌کردن فیلدها + افزودن/حذف فیلد دلخواه)
+    // نکته: چون داده‌ها با روش GET به گوگل‌اسکریپت فرستاده می‌شوند، فیلدهای دلخواه
+    // در همان سیستم قبلی به شیت گوگل ارسال می‌شوند؛ ولی ذخیره‌شدن آن‌ها در شیت
+    // به این بستگی دارد که اسکریپت گوگل شما ستون متناظر برایشان داشته باشد.
+    // اگر ستونی برای یک فیلد دلخواه در گوگل‌شیت نباشد، آن مقدار فقط در همان لحظه
+    // ارسال می‌شود ولی توسط اسکریپت گوگل ذخیره نخواهد شد؛ برای ذخیره کامل باید
+    // ستون هم‌نام آن فیلد را به گوگل‌شیت/اسکریپت هم اضافه کنید.
+    // =====================================================================
+    const STAFF_REQUIRED_KEY = 'staffRequiredFieldsV1';
+    const STAFF_CUSTOM_FIELDS_KEY = 'staffCustomFieldsV1';
+
+    const STAFF_BUILTIN_FIELDS = [
+        { key: 'firstName',       label: 'نام' },
+        { key: 'lastName',        label: 'نام خانوادگی' },
+        { key: 'personnelCode',   label: 'کد پرسنلی' },
+        { key: 'nationalId',      label: 'کد ملی' },
+        { key: 'gender',          label: 'جنسیت' },
+        { key: 'fatherName',      label: 'نام پدر' },
+        { key: 'issuePlace',      label: 'محل صدور' },
+        { key: 'birthPlace',      label: 'محل تولد' },
+        { key: 'birthDate',       label: 'تاریخ تولد' },
+        { key: 'maritalStatus',   label: 'وضعیت تأهل' },
+        { key: 'childrenCount',   label: 'تعداد فرزندان' },
+        { key: 'position',        label: 'سمت' },
+        { key: 'employmentType',  label: 'نوع استخدام' },
+        { key: 'degree',          label: 'مدرک تحصیلی' },
+        { key: 'major',           label: 'رشته تحصیلی' },
+        { key: 'experienceYears', label: 'سابقه (سال)' },
+        { key: 'dutyType',        label: 'نوع اشتغال' },
+        { key: 'grade',           label: 'پایه' },
+        { key: 'classNumber',     label: 'شماره کلاس' },
+        { key: 'liaison',         label: 'رابط' },
+        { key: 'salaryAccount',   label: 'شماره حساب حقوقی' },
+        { key: 'insuranceType',   label: 'نوع بیمه' },
+        { key: 'spouseName',      label: 'نام و نام خانوادگی همسر' },
+        { key: 'spouseJob',       label: 'شغل همسر' },
+        { key: 'approverName',    label: 'نام تاییدکننده' },
+        { key: 'approveDate',     label: 'تاریخ تایید' },
+        { key: 'mobile',          label: 'شماره همراه' },
+        { key: 'phone',           label: 'شماره تلفن' },
+        { key: 'postalCode',      label: 'کد پستی' },
+        { key: 'address',         label: 'آدرس' },
+    ];
+
+    let staffRequiredFields = { firstName: true, lastName: true, personnelCode: true, nationalId: true, gender: true };
+    let staffCustomFields = []; // { id, label, type: 'text'|'number'|'date'|'select', options: [], required: bool }
+
+    function loadStaffFieldSettings() {
+        try {
+            const req = localStorage.getItem(STAFF_REQUIRED_KEY);
+            if (req) staffRequiredFields = JSON.parse(req);
+        } catch (e) { console.warn('خواندن تنظیمات فیلدهای اجباری ناموفق بود:', e); }
+        try {
+            const cf = localStorage.getItem(STAFF_CUSTOM_FIELDS_KEY);
+            if (cf) staffCustomFields = JSON.parse(cf);
+        } catch (e) { console.warn('خواندن فیلدهای دلخواه ناموفق بود:', e); }
+    }
+
+    function persistStaffFieldSettings() {
+        try { localStorage.setItem(STAFF_REQUIRED_KEY, JSON.stringify(staffRequiredFields)); } catch (e) {}
+        try { localStorage.setItem(STAFF_CUSTOM_FIELDS_KEY, JSON.stringify(staffCustomFields)); } catch (e) {}
+    }
+
+    function applyFieldRequirements() {
+        ['teacherForm', 'adminForm'].forEach(formId => {
+            const form = document.getElementById(formId);
+            if (!form) return;
+            STAFF_BUILTIN_FIELDS.forEach(f => {
+                const el = form.querySelector(`[name="${f.key}"]`);
+                if (!el) return;
+                if (staffRequiredFields[f.key]) el.setAttribute('required', 'required');
+                else el.removeAttribute('required');
+            });
+        });
+    }
+
+    function renderCustomStaffFieldsInForm(formId) {
+        const container = document.getElementById(formId === 'teacherForm' ? 'teacherCustomFieldsContainer' : 'adminCustomFieldsContainer');
+        if (!container) return;
+        if (!staffCustomFields.length) { container.closest('.card-section').style.display = 'none'; container.innerHTML = ''; return; }
+        container.closest('.card-section').style.display = '';
+        container.innerHTML = staffCustomFields.map(cf => {
+            const req = cf.required ? 'required' : '';
+            let inputHtml;
+            if (cf.type === 'select') {
+                const opts = (cf.options || []).map(o => `<option>${o}</option>`).join('');
+                inputHtml = `<select class="form-select" name="${cf.id}" ${req}><option value=""></option>${opts}</select>`;
+            } else {
+                const type = ['text','number','date'].includes(cf.type) ? cf.type : 'text';
+                inputHtml = `<input type="${type}" class="form-control" name="${cf.id}" ${req}>`;
+            }
+            return `<div><label class="form-label">${cf.label}</label>${inputHtml}</div>`;
+        }).join('');
+    }
+
+    function renderCustomStaffFieldsInAllForms() {
+        renderCustomStaffFieldsInForm('teacherForm');
+        renderCustomStaffFieldsInForm('adminForm');
+    }
+
+    // ----- صفحه تنظیمات فرم (در پنل مدیر) -----
+    function showFieldSettingsPage() {
+        hideAllPages();
+        document.getElementById('fieldSettingsPage').classList.add('active');
+        renderFieldSettingsPage();
+    }
+
+    function renderFieldSettingsPage() {
+        const builtinList = document.getElementById('builtinFieldsList');
+        if (builtinList) {
+            builtinList.innerHTML = STAFF_BUILTIN_FIELDS.map(f => `
+                <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:6px; cursor:pointer;">
+                    <span>${f.label}</span>
+                    <span style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:#555;">
+                        اجباری
+                        <input type="checkbox" data-key="${f.key}" class="builtin-required-toggle" ${staffRequiredFields[f.key] ? 'checked' : ''} style="width:18px; height:18px;">
+                    </span>
+                </label>`
+            ).join('');
+            builtinList.querySelectorAll('.builtin-required-toggle').forEach(cb => {
+                cb.addEventListener('change', function() {
+                    staffRequiredFields[this.dataset.key] = this.checked;
+                    persistStaffFieldSettings();
+                    applyFieldRequirements();
+                });
+            });
+        }
+
+        const customList = document.getElementById('customStaffFieldsList');
+        if (customList) {
+            if (!staffCustomFields.length) {
+                customList.innerHTML = `<div style="color:#94a3b8; padding:8px;">هنوز فیلد دلخواهی اضافه نکرده‌اید.</div>`;
+            } else {
+                customList.innerHTML = staffCustomFields.map(cf => `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:6px;">
+                        <span>🏷️ ${cf.label} <small style="color:#94a3b8;">(${{text:'متنی',number:'عددی',date:'تاریخ',select:'انتخابی'}[cf.type] || 'متنی'})</small></span>
+                        <span style="display:flex; align-items:center; gap:10px;">
+                            <span style="display:flex; align-items:center; gap:5px; font-size:0.8rem; color:#555;">
+                                اجباری
+                                <input type="checkbox" data-id="${cf.id}" class="custom-required-toggle" ${cf.required ? 'checked' : ''} style="width:18px; height:18px;">
+                            </span>
+                            <button type="button" class="btn btn-outline" data-id="${cf.id}" style="padding:3px 10px; font-size:0.75rem; color:#e53e3e; border-color:#e53e3e;">🗑️ حذف</button>
+                        </span>
+                    </div>`
+                ).join('');
+                customList.querySelectorAll('.custom-required-toggle').forEach(cb => {
+                    cb.addEventListener('change', function() {
+                        const cf = staffCustomFields.find(c => c.id === this.dataset.id);
+                        if (cf) { cf.required = this.checked; persistStaffFieldSettings(); renderCustomStaffFieldsInAllForms(); }
+                    });
+                });
+                customList.querySelectorAll('button[data-id]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const cf = staffCustomFields.find(c => c.id === this.dataset.id);
+                        if (!cf) return;
+                        if (!confirm(`فیلد «${cf.label}» حذف شود؟`)) return;
+                        staffCustomFields = staffCustomFields.filter(c => c.id !== this.dataset.id);
+                        persistStaffFieldSettings();
+                        renderCustomStaffFieldsInAllForms();
+                        renderFieldSettingsPage();
+                    });
+                });
+            }
+        }
+
+        const typeSelect = document.getElementById('newFieldTypeSelect');
+        if (typeSelect) {
+            const optionsRow = document.getElementById('newFieldOptionsRow');
+            typeSelect.onchange = function() { optionsRow.style.display = this.value === 'select' ? 'block' : 'none'; };
+        }
+    }
+
+    function addCustomStaffField() {
+        const labelInput = document.getElementById('newFieldLabelInput');
+        const typeSelect = document.getElementById('newFieldTypeSelect');
+        const optionsInput = document.getElementById('newFieldOptionsInput');
+        const requiredCheckbox = document.getElementById('newFieldRequiredCheckbox');
+        const label = labelInput.value.trim();
+        if (!label) { showToast('نام فیلد را وارد کنید', 'warning'); return; }
+        const type = typeSelect.value;
+        const id = 'scf_' + Date.now() + Math.floor(Math.random() * 1000);
+        const options = type === 'select' ? optionsInput.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean) : [];
+        staffCustomFields.push({ id, label, type, options, required: requiredCheckbox.checked });
+        persistStaffFieldSettings();
+        renderCustomStaffFieldsInAllForms();
+        renderFieldSettingsPage();
+        labelInput.value = ''; optionsInput.value = ''; requiredCheckbox.checked = false; typeSelect.value = 'text';
+        document.getElementById('newFieldOptionsRow').style.display = 'none';
+        showToast('فیلد جدید اضافه شد', 'success');
+    }
 
     // ===== توابع کمکی =====
     function showToast(msg, type = 'info') {
@@ -672,12 +1408,25 @@
       if (s) s.textContent = filteredStaff.length;
       updateCounter();
       document.getElementById('totalStaffCount').textContent = allStaff.length;
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      const total = allStaff.length;
+      const male = allStaff.filter(s => s.gender === 'مرد').length;
+      const female = allStaff.filter(s => s.gender === 'زن').length;
+      const official = allStaff.filter(s => s.employmentType === 'رسمی').length;
+      const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val.toLocaleString('fa-IR'); };
+      setEl('statTotal', total);
+      setEl('statMale', male);
+      setEl('statFemale', female);
+      setEl('statOfficial', official);
     }
 
     // ===== مدیریت صفحات =====
     function hideAllPages() { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); }
     function showAdminPanel() { hideAllPages(); document.getElementById('passwordPage').classList.add('active'); }
-    function showTeacherPanel() { hideAllPages(); document.getElementById('teacherFormPage').classList.add('active'); document.getElementById('teacherForm').reset(); }
+    function showTeacherPanel() { hideAllPages(); document.getElementById('teacherFormPage').classList.add('active'); document.getElementById('teacherForm').reset(); resetPhotoPreview('teacherForm'); }
     function backToMain() { hideAllPages(); document.getElementById('mainPage').classList.add('active'); document.getElementById('passwordInput').value = ''; loadStaffCountForMainPage(); }
     function backToPasswordPage() { hideAllPages(); document.getElementById('passwordPage').classList.add('active'); document.getElementById('searchInput').value = ''; filteredStaff = [...allStaff]; updateCounters(); }
 
@@ -748,6 +1497,7 @@
       hideAllPages();
       document.getElementById('adminFormPage').classList.add('active');
       document.getElementById('adminForm').reset();
+      resetPhotoPreview('adminForm');
       updateCounter();
     }
 
@@ -757,6 +1507,7 @@
         const el = form.querySelector(`[name="${key}"]`);
         if (el) el.value = ['birthDate','approveDate'].includes(key) ? formatDateField(value) : (value||'');
       });
+      loadPhotoPreviewForForm(formId, record);
     }
 
     function collectFormData(formId) {
@@ -828,6 +1579,7 @@
           <div class="martyrs-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
         </div>
         <div class="print-info">تاریخ چاپ: ${printDate} - ساعت: ${printTime}</div>
+        ${(() => { const photo = getPhotoForRecord(data); return photo ? `<div style="text-align:center;margin-bottom:12px;"><img src="${photo}" style="width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid #000;"></div>` : ''; })()}
         ${[
           ['نام',data.firstName],['کد پرسنلی',data.personnelCode],
           ['نام خانوادگی',data.lastName],['کد ملی',data.nationalId],
@@ -888,7 +1640,7 @@
         if (i>0&&i%2===0) html+='<div class="page-break"></div>';
         html+=`<div class="print-all-container">
           <div class="staff-header">
-            <div class="staff-image"><img src="https://i.imgur.com/eCxFZCM.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+            <div class="staff-image"><img src="${getPhotoForRecord(s) || 'https://i.imgur.com/eCxFZCM.jpeg'}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
             <div class="staff-title-container"><h3 class="staff-name">${s.firstName||''} ${s.lastName||''}</h3><p class="staff-details">کد پرسنلی: ${s.personnelCode||'–'} | کد ملی: ${s.nationalId||'–'}</p></div>
             <div class="staff-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
           </div>
@@ -979,22 +1731,26 @@
       const selected = getSelectedFields();
       const thead = document.querySelector('#staffTable thead tr');
       const tbody = document.getElementById('staffTableBody');
-      thead.innerHTML = '<th>#</th>' + selected.map(f => `<th>${f.label}</th>`).join('');
+      thead.innerHTML = '<th>#</th><th>عکس</th>' + selected.map(f => `<th>${f.label}</th>`).join('');
       document.getElementById('listCountBadge').textContent = `${allStaff.length} نفر`;
       if (!allStaff.length) {
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="${selected.length+1}"><i class="fas fa-database" style="font-size:30px;margin-bottom:10px;opacity:0.3;display:block;"></i>داده‌ای بارگذاری نشده</td></tr>`;
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="${selected.length+2}"><i class="fas fa-database" style="font-size:30px;margin-bottom:10px;opacity:0.3;display:block;"></i>داده‌ای بارگذاری نشده</td></tr>`;
         return;
       }
       if (!selected.length) {
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="1">هیچ ستونی انتخاب نشده</td></tr>`;
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="2">هیچ ستونی انتخاب نشده</td></tr>`;
         return;
       }
-      tbody.innerHTML = allStaff.map((s, i) =>
-        `<tr><td>${i+1}</td>${selected.map(f => {
+      tbody.innerHTML = allStaff.map((s, i) => {
+        const photo = getPhotoForRecord(s);
+        const photoCell = photo
+          ? `<td><img src="${photo}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;"></td>`
+          : `<td><i class="fas fa-user-circle" style="font-size:22px;color:#cbd5e1;"></i></td>`;
+        return `<tr><td>${i+1}</td>${photoCell}${selected.map(f => {
           const val = ['birthDate','approveDate'].includes(f.key) ? formatDateField(s[f.key]) : (s[f.key] || '–');
           return `<td>${val}</td>`;
-        }).join('')}</tr>`
-      ).join('');
+        }).join('')}</tr>`;
+      }).join('');
     }
 
     function showStaffList() {
@@ -1002,6 +1758,35 @@
       document.getElementById('staffListPage').classList.add('active');
       buildFieldsUI();
       renderStaffTable();
+    }
+
+    // ===== صفحه تولید فرم‌های انبوه (ابلاغ) =====
+    function showFormGeneratorPage() {
+      hideAllPages();
+      document.getElementById('formGeneratorPage').classList.add('active');
+      if (!allStaff.length) loadAllData();
+    }
+    function backToSearchFromFormGenerator() {
+      backToSearch();
+    }
+
+    // ===== خروجی اکسل لیست همکاران =====
+    function exportStaffListExcel() {
+      const selected = getSelectedFields();
+      if (!selected.length) { showToast('حداقل یک ستون انتخاب کنید', 'warning'); return; }
+      if (!allStaff.length)  { showToast('داده‌ای برای خروجی وجود ندارد', 'warning'); return; }
+      const rows = allStaff.map((s, i) => {
+        const row = { '#': i + 1 };
+        selected.forEach(f => {
+          row[f.label] = ['birthDate','approveDate'].includes(f.key) ? formatDateField(s[f.key]) : (s[f.key] || '');
+        });
+        return row;
+      });
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'لیست همکاران');
+      XLSX.writeFile(wb, `لیست_همکاران_${new Date().toLocaleDateString('fa-IR')}.xlsx`);
+      showToast('خروجی اکسل با موفقیت ساخته شد', 'success');
     }
 
     // ===== مودال افزودن فیلد =====
@@ -1123,8 +1908,10 @@
       try {
         const json = await callAPI({ action: 'create', ...data });
         if (json?.status==='success') {
+          if (_pendingPhotoDataUrl.teacherForm) savePhotoForRecord(data, _pendingPhotoDataUrl.teacherForm);
           showToast('اطلاعات با موفقیت ثبت شد','success');
           document.getElementById('teacherForm').reset();
+          resetPhotoPreview('teacherForm');
           setTimeout(()=>{ loadStaffCountForMainPage(); loadAllData(); backToMain(); },1500);
         } else showToast('خطا در ثبت: '+(json?.message||'نامشخص'),'danger');
       } catch(err) { showToast('خطا در ارسال','danger'); }
@@ -1142,6 +1929,7 @@
       try {
         const json = await callAPI(params);
         if (json?.status==='success') {
+          if (_pendingPhotoDataUrl.adminForm) savePhotoForRecord(data, _pendingPhotoDataUrl.adminForm);
           showToast(`اطلاعات با موفقیت ${action==='create'?'ثبت':'ویرایش'} شد`,'success');
           setTimeout(()=>{ loadStaffCountForMainPage(); loadAllData(); backToSearch(); },1000);
         } else showToast('خطا: '+(json?.message||'نامشخص'),'danger');
@@ -1182,11 +1970,1966 @@
 
     // ===== راه‌اندازی =====
     loadStaffCountForMainPage();
+    loadStaffFieldSettings();
+    applyFieldRequirements();
+    renderCustomStaffFieldsInForm('teacherForm');
+    renderCustomStaffFieldsInForm('adminForm');
     setInterval(()=>{
       if (document.getElementById('mainPage').classList.contains('active')) loadStaffCountForMainPage();
       if (document.getElementById('searchPage').classList.contains('active') ||
           document.getElementById('adminFormPage').classList.contains('active')) loadAllData();
     }, 30000);
+  </script>
+
+  <script>
+
+// =====================================================================
+// ابزارهای عمومی: تاریخ شمسی و اعداد فارسی
+// =====================================================================
+function toPersianDigits(str) {
+    const en = ['0','1','2','3','4','5','6','7','8','9'];
+    const fa = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    let s = String(str);
+    for (let i=0;i<10;i++) s = s.split(en[i]).join(fa[i]);
+    return s;
+}
+
+function gregorianToJalali(gy, gm, gd) {
+    const g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+    let jy = (gy <= 1600) ? 0 : 979;
+    gy -= (gy <= 1600) ? 621 : 1600;
+    const gy2 = (gm > 2) ? (gy + 1) : gy;
+    let days = (365*gy) + parseInt((gy2+3)/4) - parseInt((gy2+99)/100) + parseInt((gy2+399)/400) - 80 + gd + g_d_m[gm-1];
+    jy += 33 * parseInt(days/12053);
+    days %= 12053;
+    jy += 4 * parseInt(days/1461);
+    days %= 1461;
+    if (days > 365) { jy += parseInt((days-1)/365); days = (days-1)%365; }
+    const jm = (days < 186) ? 1+parseInt(days/31) : 7+parseInt((days-186)/30);
+    const jd = 1 + ((days < 186) ? (days % 31) : ((days-186) % 30));
+    return { y: jy, m: jm, d: jd };
+}
+
+function getTodayJalaliString() {
+    const now = new Date();
+    const j = gregorianToJalali(now.getFullYear(), now.getMonth()+1, now.getDate());
+    const mm = String(j.m).padStart(2,'0');
+    const dd = String(j.d).padStart(2,'0');
+    return toPersianDigits(`${j.y}/${mm}/${dd}`);
+}
+
+function debounce(fn, delay) {
+    let t = null;
+    return function(...args) { clearTimeout(t); t = setTimeout(() => fn.apply(this,args), delay); };
+}
+
+// =====================================================================
+// داده‌های پیش‌فرض
+// =====================================================================
+const defaultEmployees = [
+    { code: "24031337", nationalId: "4160037232", lastName: "موسوی", firstName: "سیدامین الله", number: "1" },
+    { code: "24032150", nationalId: "4539888242", lastName: "عزیزی", firstName: "بهزاد", number: "2" },
+    { code: "94040977", nationalId: "5560556130", lastName: "آفرنگان", firstName: "سید مهدی", number: "3" },
+    { code: "24982293", nationalId: "4549503467", lastName: "شاهمرادی", firstName: "مراد", number: "4" },
+    { code: "24000164", nationalId: "3310013812", lastName: "مرادیان تیزیابی", firstName: "مریم", number: "5" },
+    { code: "20876863", nationalId: "4910231595", lastName: "تاجیک", firstName: "رقیه", number: "6" },
+    { code: "24031414", nationalId: "4199805631", lastName: "شوقی تیزیابی", firstName: "سیده زهرا", number: "7" },
+    { code: "24040101", nationalId: "3330253355", lastName: "زرگوش", firstName: "مرگان", number: "8" },
+    { code: "93960969", nationalId: "61762172", lastName: "نظری مهربانی", firstName: "زیل", number: "9" },
+    { code: "24000305", nationalId: "3920212606", lastName: "پیرمیشانی", firstName: "مهشید", number: "10" },
+    { code: "24010654", nationalId: "4208181915", lastName: "موسوی", firstName: "سیده نجمه خاتون", number: "11" },
+    { code: "24010189", nationalId: "4200131307", lastName: "فیضی مرادیابی", firstName: "معصومه", number: "12" },
+    { code: "24000655", nationalId: "4190040665", lastName: "امرایی", firstName: "بهمن", number: "13" },
+    { code: "24041071", nationalId: "5980082891", lastName: "بازوند", firstName: "محمدحسین", number: "14" },
+    { code: "24032139", nationalId: "323189301", lastName: "اسدی", firstName: "ربیع", number: "15" },
+    { code: "94045226", nationalId: "4549868023", lastName: "رحیمی", firstName: "معصومه", number: "16" },
+    { code: "24010905", nationalId: "4490178824", lastName: "نوییدی", firstName: "زهرا", number: "17" },
+    { code: "24031231", nationalId: "2380239010", lastName: "دشتیان", firstName: "فرشید", number: "18" },
+    { code: "24030388", nationalId: "4540036912", lastName: "رحیمی", firstName: "عبدالرحمن", number: "19" },
+    { code: "10564498", nationalId: "5029471073", lastName: "دولتی", firstName: "ابوالفضل", number: "20" },
+    { code: "85583865", nationalId: "4699628583", lastName: "مهران", firstName: "مرضیه", number: "21" }
+];
+
+function makeDefaultFields() {
+    return [
+        { id:'f1', source:'fullName', value:'', x:null, y:null, fontSize:36, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', startNumber:1, label:'نام کامل' },
+        { id:'f2', source:'nationalId', value:'', x:null, y:null, fontSize:30, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', startNumber:1, label:'کد ملی' },
+        { id:'f3', source:'code', value:'', x:null, y:null, fontSize:30, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', startNumber:1, label:'کد پرسنلی' }
+    ];
+}
+
+function makeDefaultColumns() {
+    return [
+        { id:'c1', source:'rowNumber', value:'', x:null, y:null, fontSize:22, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', label:'ردیف' },
+        { id:'c2', source:'fullName', value:'', x:null, y:null, fontSize:22, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'right', label:'نام و نام‌خانوادگی' },
+        { id:'c3', source:'position', value:'', x:null, y:null, fontSize:22, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', label:'سمت' },
+        { id:'c4', source:'note', value:'', x:null, y:null, fontSize:22, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', label:'تاریخ/یادداشت' }
+    ];
+}
+
+function makeNewTemplate(name) {
+    return {
+        id: 't' + Date.now() + Math.floor(Math.random()*1000),
+        name: name || 'قالب جدید',
+        type: 'single',
+        imageDataURL: null, imageWidth: 0, imageHeight: 0,
+        fields: makeDefaultFields(),
+        columns: makeDefaultColumns(),
+        fixedFields: [],
+        tableConfig: { numRows: 26, startRowNumber: 1, rowHeight: 40 },
+        signatureData: null,
+        sigPosition: { x: null, y: null },
+        sigSizePercent: 100
+    };
+}
+
+// =====================================================================
+// وضعیت کلی برنامه
+// =====================================================================
+let templates = [];
+let currentTemplateIndex = 0;
+let employees = [];
+let generatedForms = [];
+let dragData = null;
+
+// متغیرهای «فعال» که مستقیماً روی قالب جاری اشاره می‌کنند
+let templateImage = null;      // آبجکت Image بارگذاری‌شده
+let fields = [];
+let columns = [];
+let fixedFields = [];
+let tableConfig = { numRows:26, startRowNumber:1, rowHeight:40 };
+let templateType = 'single';
+let employeeCustomFields = []; // فیلدهای دلخواه که کاربر برای همکاران تعریف می‌کند (مثل تاریخ تولد، سابقه)
+// تعریف ستون‌های ثابت لیست همکاران + امکان جابه‌جایی ترتیب نمایش آن‌ها
+const MEMBER_FIELD_DEFS = {
+    firstName:  { label: 'نام', placeholder: '' },
+    lastName:   { label: 'نام خانوادگی', placeholder: '' },
+    nationalId: { label: 'کد ملی', placeholder: '' },
+    code:       { label: 'کد پرسنلی', placeholder: '' },
+    number:     { label: 'شماره', placeholder: '' },
+    position:   { label: 'سمت', placeholder: 'سمت' },
+    note:       { label: 'یادداشت/تاریخ', placeholder: 'مثلاً تاریخ' }
+};
+let memberColumnOrder = ['firstName', 'lastName', 'nationalId', 'code', 'number', 'position', 'note'];
+let signatureData = null;
+let sigPosition = { x:null, y:null };
+let sigSizePercent = 100;
+let calibration = { active:false, clicksLeft:0, firstY:null };
+
+const STORAGE_KEY = 'ablagh_generator_state_v2';
+
+const previewImg = document.getElementById('templatePreview');
+const previewHint = document.getElementById('previewHint');
+const previewOverlay = document.getElementById('previewOverlay');
+const coordStatus = document.getElementById('coordStatus');
+const membersBody = document.getElementById('membersBody');
+const outputGrid = document.getElementById('outputGrid');
+const emptyMsg = document.getElementById('emptyOutputMsg');
+const generatedCountSpan = document.getElementById('generatedCount');
+const selectedCountSpan = document.getElementById('selectedCount');
+const fieldsContainer = document.getElementById('fieldsContainer');
+const sigPreview = document.getElementById('signaturePreview');
+const sigCoordBadge = document.getElementById('sigCoordBadge');
+const sigSizeSlider = document.getElementById('sigSizeSlider');
+const sigSizeLabel = document.getElementById('sigSizeLabel');
+const sampleTextInput = document.getElementById('sampleText');
+const templateSelect = document.getElementById('templateSelect');
+const saveIndicator = document.getElementById('saveIndicator');
+const employeeSearch = document.getElementById('employeeSearch');
+const singleFieldsPanel = document.getElementById('singleFieldsPanel');
+const tableColumnsPanel = document.getElementById('tableColumnsPanel');
+const columnsContainer = document.getElementById('columnsContainer');
+const typeSingleBtn = document.getElementById('typeSingleBtn');
+const typeTableBtn = document.getElementById('typeTableBtn');
+const tblNumRows = document.getElementById('tblNumRows');
+const tblStartRow = document.getElementById('tblStartRow');
+const tblRowHeight = document.getElementById('tblRowHeight');
+const calibrateRowHeightBtn = document.getElementById('calibrateRowHeightBtn');
+const calibrateStatus = document.getElementById('calibrateStatus');
+const fixedFieldsContainer = document.getElementById('fixedFieldsContainer');
+
+const FONT_OPTIONS = [
+    { value:"'B Nazanin'", label:'B Nazanin' },
+    { value:"Tahoma", label:'Tahoma' },
+    { value:"Arial", label:'Arial' },
+    { value:"'Times New Roman'", label:'Times New Roman' },
+    { value:"'Courier New'", label:'Courier New' },
+    { value:"'IRANSans', Tahoma", label:'IRANSans (در صورت نصب)' }
+];
+
+// =====================================================================
+// ذخیره‌سازی خودکار (localStorage)
+// =====================================================================
+function serializeState() {
+    return JSON.stringify({ templates, employees, employeeCustomFields, memberColumnOrder });
+}
+
+function persistNow() {
+    try {
+        localStorage.setItem(STORAGE_KEY, serializeState());
+        showSaveIndicator();
+    } catch (e) {
+        console.warn('ذخیره‌سازی محلی ناموفق بود (شاید فضای مرورگر پر است):', e);
+    }
+}
+const scheduleSave = debounce(persistNow, 700);
+
+function showSaveIndicator() {
+    saveIndicator.classList.add('show');
+    clearTimeout(showSaveIndicator._t);
+    showSaveIndicator._t = setTimeout(() => saveIndicator.classList.remove('show'), 1200);
+}
+
+function loadStateFromStorage() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data.templates && data.templates.length) {
+            templates = data.templates;
+            employees = data.employees || [];
+            employeeCustomFields = data.employeeCustomFields || [];
+            memberColumnOrder = data.memberColumnOrder || memberColumnOrder;
+            syncMemberColumnOrder();
+            return true;
+        }
+    } catch (e) { console.warn('خواندن اطلاعات ذخیره‌شده ناموفق بود:', e); }
+    return false;
+}
+
+function initState() {
+    const restored = loadStateFromStorage();
+    if (!restored) {
+        templates = [ makeNewTemplate('ابلاغ نمونه') ];
+        employees = JSON.parse(JSON.stringify(defaultEmployees));
+    }
+    currentTemplateIndex = 0;
+}
+
+// =====================================================================
+// مدیریت قالب‌ها
+// =====================================================================
+function renderTemplateSelect() {
+    templateSelect.innerHTML = '';
+    templates.forEach((t, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = t.name;
+        if (idx === currentTemplateIndex) opt.selected = true;
+        templateSelect.appendChild(opt);
+    });
+}
+
+function loadTemplateIntoUI(index) {
+    currentTemplateIndex = index;
+    const t = templates[index];
+    if (t.type === undefined) t.type = 'single';
+    if (!t.columns) t.columns = makeDefaultColumns();
+    if (!t.tableConfig) t.tableConfig = { numRows:26, startRowNumber:1, rowHeight:40 };
+    templateType = t.type;
+    fields = t.fields;
+    columns = t.columns;
+    if (!t.fixedFields) t.fixedFields = [];
+    fixedFields = t.fixedFields;
+    tableConfig = t.tableConfig;
+    tblNumRows.value = tableConfig.numRows;
+    tblStartRow.value = tableConfig.startRowNumber;
+    tblRowHeight.value = tableConfig.rowHeight;
+    applyTypeUI();
+    signatureData = t.signatureData;
+    sigPosition = t.sigPosition;
+    sigSizePercent = t.sigSizePercent || 100;
+    sigSizeSlider.value = sigSizePercent;
+    sigSizeLabel.textContent = sigSizePercent + '%';
+
+    if (signatureData) { sigPreview.src = signatureData; sigPreview.style.display = 'block'; }
+    else { sigPreview.style.display = 'none'; sigPreview.src = ''; }
+
+    if (t.imageDataURL) {
+        const img = new Image();
+        img.onload = function() {
+            templateImage = img;
+            previewImg.src = t.imageDataURL;
+            previewImg.style.display = 'block';
+            previewHint.style.display = 'none';
+            renderFields(); renderColumns(); renderFixedFields(); updateOverlay(); updateCoordStatus();
+        };
+        img.src = t.imageDataURL;
+    } else {
+        templateImage = null;
+        previewImg.style.display = 'none';
+        previewHint.style.display = 'block';
+        renderFields(); renderColumns(); renderFixedFields(); updateOverlay(); updateCoordStatus();
+    }
+    renderTemplateSelect();
+    clearGeneratedForms();
+}
+
+templateSelect.addEventListener('change', function() { loadTemplateIntoUI(parseInt(this.value)); });
+
+document.getElementById('addTemplateBtn').addEventListener('click', function() {
+    const name = prompt('نام قالب جدید را وارد کنید:', 'قالب جدید');
+    if (name === null) return;
+    templates.push(makeNewTemplate(name || 'قالب جدید'));
+    loadTemplateIntoUI(templates.length - 1);
+    scheduleSave();
+});
+
+document.getElementById('duplicateTemplateBtn').addEventListener('click', function() {
+    const t = JSON.parse(JSON.stringify(templates[currentTemplateIndex]));
+    t.id = 't' + Date.now();
+    t.name = t.name + ' (کپی)';
+    templates.push(t);
+    loadTemplateIntoUI(templates.length - 1);
+    scheduleSave();
+});
+
+document.getElementById('deleteTemplateBtn').addEventListener('click', function() {
+    if (templates.length <= 1) { alert('حداقل یک قالب باید باقی بماند.'); return; }
+    if (!confirm(`آیا قالب «${templates[currentTemplateIndex].name}» حذف شود؟`)) return;
+    templates.splice(currentTemplateIndex, 1);
+    loadTemplateIntoUI(0);
+    scheduleSave();
+});
+
+const renameModal = document.getElementById('renameModal');
+document.getElementById('renameTemplateBtn').addEventListener('click', function() {
+    document.getElementById('renameInput').value = templates[currentTemplateIndex].name;
+    renameModal.style.display = 'flex';
+});
+document.getElementById('renameCancelBtn').addEventListener('click', () => renameModal.style.display = 'none');
+document.getElementById('renameSaveBtn').addEventListener('click', function() {
+    const val = document.getElementById('renameInput').value.trim();
+    if (val) { templates[currentTemplateIndex].name = val; renderTemplateSelect(); scheduleSave(); }
+    renameModal.style.display = 'none';
+});
+
+// =====================================================================
+// جابجایی بین نوع قالب: تکی / جدولی
+// =====================================================================
+function applyTypeUI() {
+    if (templateType === 'table') {
+        singleFieldsPanel.style.display = 'none';
+        tableColumnsPanel.style.display = 'block';
+        typeTableBtn.classList.add('active');
+        typeSingleBtn.classList.remove('active');
+        document.getElementById('generateBtn').textContent = '⚡ تولید جدول';
+        document.getElementById('previewOneBtn').textContent = '👁️ پیش‌نمایش صفحه اول';
+    } else {
+        singleFieldsPanel.style.display = 'block';
+        tableColumnsPanel.style.display = 'none';
+        typeSingleBtn.classList.add('active');
+        typeTableBtn.classList.remove('active');
+        document.getElementById('generateBtn').textContent = '⚡ تولید فرم‌ها';
+        document.getElementById('previewOneBtn').textContent = '👁️ پیش‌نمایش یک نفر';
+    }
+}
+
+typeSingleBtn.addEventListener('click', function() {
+    templateType = 'single';
+    templates[currentTemplateIndex].type = 'single';
+    applyTypeUI(); updateOverlay(); updateCoordStatus(); clearGeneratedForms(); scheduleSave();
+});
+typeTableBtn.addEventListener('click', function() {
+    templateType = 'table';
+    templates[currentTemplateIndex].type = 'table';
+    applyTypeUI(); updateOverlay(); updateCoordStatus(); clearGeneratedForms(); scheduleSave();
+});
+
+tblNumRows.addEventListener('input', function() { tableConfig.numRows = Math.max(1, parseInt(this.value)||1); updateOverlay(); scheduleSave(); });
+tblStartRow.addEventListener('input', function() { tableConfig.startRowNumber = parseInt(this.value)||1; updateOverlay(); scheduleSave(); });
+tblRowHeight.addEventListener('input', function() { tableConfig.rowHeight = Math.max(5, parseInt(this.value)||40); updateOverlay(); scheduleSave(); });
+
+calibrateRowHeightBtn.addEventListener('click', function() {
+    if (!templateImage) { alert('ابتدا تصویر قالب را بارگذاری کنید.'); return; }
+    calibration = { active:true, clicksLeft:2, firstY:null };
+    calibrateStatus.textContent = 'روی ابتدای ردیف اول کلیک کنید...';
+    previewImg.classList.add('calibrate-active');
+});
+
+// =====================================================================
+// پشتیبان‌گیری کامل / بازیابی (فایل JSON)
+// =====================================================================
+document.getElementById('exportBackupBtn').addEventListener('click', function() {
+    const blob = new Blob([serializeState()], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `پشتیبان_سامانه_ابلاغ_${getTodayJalaliString()}.json`;
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+});
+
+document.getElementById('importBackupBtn').addEventListener('click', () => document.getElementById('importBackupInput').click());
+document.getElementById('importBackupInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        try {
+            const data = JSON.parse(ev.target.result);
+            if (!data.templates || !data.templates.length) { alert('فایل پشتیبان معتبر نیست.'); return; }
+            if (!confirm('بازیابی پشتیبان، اطلاعات فعلی را جایگزین می‌کند. ادامه می‌دهید؟')) return;
+            templates = data.templates;
+            employees = data.employees || [];
+            employeeCustomFields = data.employeeCustomFields || [];
+            memberColumnOrder = data.memberColumnOrder || memberColumnOrder;
+            syncMemberColumnOrder();
+            loadTemplateIntoUI(0);
+            renderMembers();
+            persistNow();
+            alert('بازیابی با موفقیت انجام شد.');
+        } catch (err) { alert('خطا در خواندن فایل پشتیبان: ' + err.message); }
+    };
+    reader.readAsText(file);
+    this.value = '';
+});
+
+// =====================================================================
+// رندر فیلدها در پنل
+// =====================================================================
+function customFieldOptionsHtml(selectedSource) {
+    return employeeCustomFields.map(cf => `<option value="cf:${cf.id}" ${selectedSource===('cf:'+cf.id)?'selected':''}>🏷️ ${cf.label}</option>`).join('');
+}
+
+function fontSelectHtml(index, field) {
+    return FONT_OPTIONS.map(f => `<option value="${f.value}" ${field.fontFamily===f.value?'selected':''}>${f.label}</option>`).join('');
+}
+
+function renderFields() {
+    fieldsContainer.innerHTML = '';
+    fields.forEach((field, index) => {
+        if (field.fontFamily === undefined) field.fontFamily = "'B Nazanin'";
+        if (field.align === undefined) field.align = 'center';
+        if (field.startNumber === undefined) field.startNumber = 1;
+        if (field.wrapEnabled === undefined) field.wrapEnabled = false;
+        if (field.wrapWidth === undefined) field.wrapWidth = 300;
+        if (field.wrapLines === undefined) field.wrapLines = 3;
+
+        const div = document.createElement('div');
+        div.className = 'field-group';
+        div.innerHTML = `
+            <select class="field-source" data-index="${index}">
+                <option value="firstName" ${field.source==='firstName'?'selected':''}>نام</option>
+                <option value="lastName" ${field.source==='lastName'?'selected':''}>نام خانوادگی</option>
+                <option value="fullName" ${field.source==='fullName'?'selected':''}>نام کامل</option>
+                <option value="nationalId" ${field.source==='nationalId'?'selected':''}>کد ملی</option>
+                <option value="code" ${field.source==='code'?'selected':''}>کد پرسنلی</option>
+                <option value="number" ${field.source==='number'?'selected':''}>شماره</option>
+                <option value="custom" ${field.source==='custom'?'selected':''}>مقدار ثابت</option>
+                <option value="currentDate" ${field.source==='currentDate'?'selected':''}>📅 تاریخ امروز (شمسی)</option>
+                <option value="sequenceNumber" ${field.source==='sequenceNumber'?'selected':''}>🔢 شماره ترتیبی خودکار</option>
+                ${customFieldOptionsHtml(field.source)}
+            </select>
+            <input type="text" class="field-value" placeholder="مقدار / پیشوند" value="${field.value||''}" style="${(field.source!=='custom' && field.source!=='sequenceNumber')?'display:none;':''}" />
+            <input type="number" class="field-start" placeholder="شروع از" value="${field.startNumber}" style="${field.source!=='sequenceNumber'?'display:none;':''}" title="عدد شروع شماره ترتیبی" />
+            <select class="field-font" data-index="${index}" title="فونت">${fontSelectHtml(index, field)}</select>
+            <select class="field-align" data-index="${index}" title="چینش">
+                <option value="right" ${field.align==='right'?'selected':''}>راست</option>
+                <option value="center" ${field.align==='center'?'selected':''}>وسط</option>
+                <option value="left" ${field.align==='left'?'selected':''}>چپ</option>
+            </select>
+            <input type="color" class="field-color" value="${field.color||'#1e3c72'}" title="رنگ متن" />
+            <label style="font-size:0.7rem; display:flex; align-items:center; gap:3px; white-space:nowrap;"><input type="checkbox" class="field-wrap-toggle" data-index="${index}" ${field.wrapEnabled?'checked':''} style="width:auto;"> 📐 چندخطی</label>
+            <input type="number" class="field-wrap-width" data-index="${index}" placeholder="عرض(px)" value="${field.wrapWidth}" style="width:75px; ${field.wrapEnabled?'':'display:none;'}" title="حداکثر عرض متن به پیکسل" />
+            <input type="number" class="field-wrap-lines" data-index="${index}" placeholder="تعداد خط" value="${field.wrapLines}" min="1" max="10" style="width:65px; ${field.wrapEnabled?'':'display:none;'}" title="حداکثر تعداد خط" />
+            <span class="coord-badge ${field.x!==null?'active':''}" data-index="${index}">${field.x!==null?'📍':'موقعیت'}</span>
+            <button class="clear-btn" data-index="${index}" style="font-size:0.7rem;">✖</button>
+        `;
+        fieldsContainer.appendChild(div);
+
+        const select = div.querySelector('.field-source');
+        const valueInput = div.querySelector('.field-value');
+        const startInput = div.querySelector('.field-start');
+        const fontSelect = div.querySelector('.field-font');
+        const alignSelect = div.querySelector('.field-align');
+        const colorInput = div.querySelector('.field-color');
+        const wrapToggle = div.querySelector('.field-wrap-toggle');
+        const wrapWidthInput = div.querySelector('.field-wrap-width');
+        const wrapLinesInput = div.querySelector('.field-wrap-lines');
+
+        select.addEventListener('change', function() {
+            const idx = parseInt(this.dataset.index);
+            fields[idx].source = this.value;
+            valueInput.style.display = (this.value === 'custom' || this.value === 'sequenceNumber') ? 'inline-block' : 'none';
+            startInput.style.display = (this.value === 'sequenceNumber') ? 'inline-block' : 'none';
+            if (this.value !== 'custom' && this.value !== 'sequenceNumber') fields[idx].value = '';
+            updateOverlay(); scheduleSave();
+        });
+        valueInput.addEventListener('input', function() {
+            fields[parseInt(this.dataset.index) || index].value = this.value;
+            fields[index].value = this.value;
+            updateOverlay(); scheduleSave();
+        });
+        startInput.addEventListener('input', function() {
+            fields[index].startNumber = parseInt(this.value) || 1;
+            scheduleSave();
+        });
+        fontSelect.addEventListener('change', function() {
+            fields[index].fontFamily = this.value; updateOverlay(); scheduleSave();
+        });
+        alignSelect.addEventListener('change', function() {
+            fields[index].align = this.value; updateOverlay(); scheduleSave();
+        });
+        colorInput.addEventListener('input', function() {
+            fields[index].color = this.value; updateOverlay(); scheduleSave();
+        });
+        wrapToggle.addEventListener('change', function() {
+            fields[index].wrapEnabled = this.checked;
+            wrapWidthInput.style.display = this.checked ? 'inline-block' : 'none';
+            wrapLinesInput.style.display = this.checked ? 'inline-block' : 'none';
+            updateOverlay(); scheduleSave();
+        });
+        wrapWidthInput.addEventListener('input', function() {
+            fields[index].wrapWidth = Math.max(30, parseInt(this.value) || 300);
+            updateOverlay(); scheduleSave();
+        });
+        wrapLinesInput.addEventListener('input', function() {
+            fields[index].wrapLines = Math.max(1, parseInt(this.value) || 3);
+            updateOverlay(); scheduleSave();
+        });
+
+        const badge = div.querySelector('.coord-badge');
+        badge.addEventListener('click', function() {
+            if (field.x !== null) alert(`موقعیت این فیلد: (${Math.round(field.x)}, ${Math.round(field.y)})\nبرای حذف، روی متن آن در تصویر کلیک راست کنید.`);
+            else alert('برای تعیین موقعیت، روی محل مورد نظر در تصویر کلیک کنید.');
+        });
+
+        const removeBtn = div.querySelector('.clear-btn');
+        removeBtn.addEventListener('click', function() {
+            const idx = parseInt(this.dataset.index);
+            if (fields.length <= 1) { alert('حداقل یک فیلد باید وجود داشته باشد.'); return; }
+            fields.splice(idx, 1);
+            renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+        });
+    });
+    updateOverlay();
+    updateCoordStatus();
+}
+
+function renderColumns() {
+    columnsContainer.innerHTML = '';
+    columns.forEach((col, index) => {
+        if (col.fontFamily === undefined) col.fontFamily = "'B Nazanin'";
+        if (col.align === undefined) col.align = 'center';
+        if (col.wrapEnabled === undefined) col.wrapEnabled = false;
+        if (col.wrapWidth === undefined) col.wrapWidth = 300;
+        if (col.wrapLines === undefined) col.wrapLines = 3;
+
+        const div = document.createElement('div');
+        div.className = 'field-group';
+        div.innerHTML = `
+            <select class="field-source" data-index="${index}">
+                <option value="rowNumber" ${col.source==='rowNumber'?'selected':''}>🔢 ردیف خودکار</option>
+                <option value="firstName" ${col.source==='firstName'?'selected':''}>نام</option>
+                <option value="lastName" ${col.source==='lastName'?'selected':''}>نام خانوادگی</option>
+                <option value="fullName" ${col.source==='fullName'?'selected':''}>نام کامل</option>
+                <option value="nationalId" ${col.source==='nationalId'?'selected':''}>کد ملی</option>
+                <option value="code" ${col.source==='code'?'selected':''}>کد پرسنلی</option>
+                <option value="number" ${col.source==='number'?'selected':''}>شماره</option>
+                <option value="position" ${col.source==='position'?'selected':''}>سمت</option>
+                <option value="note" ${col.source==='note'?'selected':''}>یادداشت/تاریخ</option>
+                <option value="custom" ${col.source==='custom'?'selected':''}>مقدار ثابت (همه ردیف‌ها)</option>
+                <option value="currentDate" ${col.source==='currentDate'?'selected':''}>📅 تاریخ امروز (شمسی)</option>
+                ${customFieldOptionsHtml(col.source)}
+            </select>
+            <input type="text" class="field-value" placeholder="مقدار ثابت" value="${col.value||''}" style="${col.source!=='custom'?'display:none;':''}" />
+            <select class="field-font" data-index="${index}" title="فونت">${fontSelectHtml(index, col)}</select>
+            <select class="field-align" data-index="${index}" title="چینش">
+                <option value="right" ${col.align==='right'?'selected':''}>راست</option>
+                <option value="center" ${col.align==='center'?'selected':''}>وسط</option>
+                <option value="left" ${col.align==='left'?'selected':''}>چپ</option>
+            </select>
+            <input type="color" class="field-color" value="${col.color||'#1e3c72'}" title="رنگ متن" />
+            <label style="font-size:0.7rem; display:flex; align-items:center; gap:3px; white-space:nowrap;"><input type="checkbox" class="field-wrap-toggle" data-index="${index}" ${col.wrapEnabled?'checked':''} style="width:auto;"> 📐 چندخطی</label>
+            <input type="number" class="field-wrap-width" data-index="${index}" placeholder="عرض(px)" value="${col.wrapWidth}" style="width:75px; ${col.wrapEnabled?'':'display:none;'}" title="حداکثر عرض متن به پیکسل" />
+            <input type="number" class="field-wrap-lines" data-index="${index}" placeholder="تعداد خط" value="${col.wrapLines}" min="1" max="10" style="width:65px; ${col.wrapEnabled?'':'display:none;'}" title="حداکثر تعداد خط" />
+            <span class="coord-badge ${col.x!==null?'active':''}" data-index="${index}">${col.x!==null?'📍':'موقعیت ردیف اول'}</span>
+            <button class="clear-btn" data-index="${index}" style="font-size:0.7rem;">✖</button>
+        `;
+        columnsContainer.appendChild(div);
+
+        const select = div.querySelector('.field-source');
+        const valueInput = div.querySelector('.field-value');
+        const fontSelect = div.querySelector('.field-font');
+        const alignSelect = div.querySelector('.field-align');
+        const colorInput = div.querySelector('.field-color');
+        const wrapToggle = div.querySelector('.field-wrap-toggle');
+        const wrapWidthInput = div.querySelector('.field-wrap-width');
+        const wrapLinesInput = div.querySelector('.field-wrap-lines');
+
+        select.addEventListener('change', function() {
+            columns[index].source = this.value;
+            valueInput.style.display = (this.value === 'custom') ? 'inline-block' : 'none';
+            if (this.value !== 'custom') columns[index].value = '';
+            updateOverlay(); scheduleSave();
+        });
+        valueInput.addEventListener('input', function() { columns[index].value = this.value; updateOverlay(); scheduleSave(); });
+        fontSelect.addEventListener('change', function() { columns[index].fontFamily = this.value; updateOverlay(); scheduleSave(); });
+        alignSelect.addEventListener('change', function() { columns[index].align = this.value; updateOverlay(); scheduleSave(); });
+        colorInput.addEventListener('input', function() { columns[index].color = this.value; updateOverlay(); scheduleSave(); });
+        wrapToggle.addEventListener('change', function() {
+            columns[index].wrapEnabled = this.checked;
+            wrapWidthInput.style.display = this.checked ? 'inline-block' : 'none';
+            wrapLinesInput.style.display = this.checked ? 'inline-block' : 'none';
+            updateOverlay(); scheduleSave();
+        });
+        wrapWidthInput.addEventListener('input', function() {
+            columns[index].wrapWidth = Math.max(30, parseInt(this.value) || 300);
+            updateOverlay(); scheduleSave();
+        });
+        wrapLinesInput.addEventListener('input', function() {
+            columns[index].wrapLines = Math.max(1, parseInt(this.value) || 3);
+            updateOverlay(); scheduleSave();
+        });
+
+        const badge = div.querySelector('.coord-badge');
+        badge.addEventListener('click', function() {
+            if (col.x !== null) alert(`موقعیت ردیف اول این ستون: (${Math.round(col.x)}, ${Math.round(col.y)})\nبرای حذف، روی متن آن در تصویر کلیک راست کنید.`);
+            else alert('برای تعیین موقعیت، روی محل این ستون در ردیف اول تصویر کلیک کنید.');
+        });
+
+        const removeBtn = div.querySelector('.clear-btn');
+        removeBtn.addEventListener('click', function() {
+            const idx = parseInt(this.dataset.index);
+            if (columns.length <= 1) { alert('حداقل یک ستون باید وجود داشته باشد.'); return; }
+            columns.splice(idx, 1);
+            renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
+        });
+    });
+    updateOverlay();
+}
+
+document.getElementById('addColumnBtn').addEventListener('click', function() {
+    columns.push({ id:'c'+Date.now(), source:'custom', value:'', x:null, y:null, fontSize:22, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', label:'ستون جدید' });
+    renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+document.getElementById('removeColumnBtn').addEventListener('click', function() {
+    if (columns.length <= 1) { alert('حداقل یک ستون باید باقی بماند.'); return; }
+    columns.pop(); renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
+function renderFixedFields() {
+    fixedFieldsContainer.innerHTML = '';
+    fixedFields.forEach((ff, index) => {
+        if (ff.fontFamily === undefined) ff.fontFamily = "'B Nazanin'";
+        if (ff.align === undefined) ff.align = 'center';
+        const div = document.createElement('div');
+        div.className = 'field-group';
+        div.innerHTML = `
+            <select class="field-source" data-index="${index}">
+                <option value="custom" ${ff.source==='custom'?'selected':''}>متن ثابت (مثل نام مدرسه)</option>
+                <option value="currentDate" ${ff.source==='currentDate'?'selected':''}>📅 تاریخ امروز (شمسی)</option>
+                <option value="pageInfo" ${ff.source==='pageInfo'?'selected':''}>📄 شماره صفحه از کل</option>
+            </select>
+            <input type="text" class="field-value" placeholder="متن ثابت" value="${ff.value||''}" style="${ff.source!=='custom'?'display:none;':''}" />
+            <select class="field-font" data-index="${index}" title="فونت">${fontSelectHtml(index, ff)}</select>
+            <select class="field-align" data-index="${index}" title="چینش">
+                <option value="right" ${ff.align==='right'?'selected':''}>راست</option>
+                <option value="center" ${ff.align==='center'?'selected':''}>وسط</option>
+                <option value="left" ${ff.align==='left'?'selected':''}>چپ</option>
+            </select>
+            <input type="color" class="field-color" value="${ff.color||'#1e3c72'}" title="رنگ متن" />
+            <span class="coord-badge ${ff.x!==null?'active':''}" data-index="${index}">${ff.x!==null?'📍':'موقعیت'}</span>
+            <button class="clear-btn" data-index="${index}" style="font-size:0.7rem;">✖</button>
+        `;
+        fixedFieldsContainer.appendChild(div);
+
+        const select = div.querySelector('.field-source');
+        const valueInput = div.querySelector('.field-value');
+        const fontSelect = div.querySelector('.field-font');
+        const alignSelect = div.querySelector('.field-align');
+        const colorInput = div.querySelector('.field-color');
+
+        select.addEventListener('change', function() {
+            fixedFields[index].source = this.value;
+            valueInput.style.display = (this.value === 'custom') ? 'inline-block' : 'none';
+            updateOverlay(); scheduleSave();
+        });
+        valueInput.addEventListener('input', function() { fixedFields[index].value = this.value; updateOverlay(); scheduleSave(); });
+        fontSelect.addEventListener('change', function() { fixedFields[index].fontFamily = this.value; updateOverlay(); scheduleSave(); });
+        alignSelect.addEventListener('change', function() { fixedFields[index].align = this.value; updateOverlay(); scheduleSave(); });
+        colorInput.addEventListener('input', function() { fixedFields[index].color = this.value; updateOverlay(); scheduleSave(); });
+
+        const badge = div.querySelector('.coord-badge');
+        badge.addEventListener('click', function() {
+            if (ff.x !== null) alert(`موقعیت این فیلد ثابت: (${Math.round(ff.x)}, ${Math.round(ff.y)})\nبرای حذف، روی متن آن در تصویر کلیک راست کنید.`);
+            else alert('برای تعیین موقعیت، روی محل مورد نظر در تصویر کلیک کنید (بعد از تنظیم همه ستون‌ها).');
+        });
+
+        const removeBtn = div.querySelector('.clear-btn');
+        removeBtn.addEventListener('click', function() {
+            const idx = parseInt(this.dataset.index);
+            fixedFields.splice(idx, 1);
+            renderFixedFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+        });
+    });
+    updateOverlay();
+}
+
+document.getElementById('addFixedFieldBtn').addEventListener('click', function() {
+    fixedFields.push({ id:'ff'+Date.now(), source:'custom', value:'', x:null, y:null, fontSize:24, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'right', label:'فیلد ثابت' });
+    renderFixedFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+document.getElementById('removeFixedFieldBtn').addEventListener('click', function() {
+    if (!fixedFields.length) return;
+    fixedFields.pop(); renderFixedFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
+// =====================================================================
+// لایه نمایش روی تصویر (overlay) و درگ‌اند‌دراپ
+// =====================================================================
+function sampleValueForField(field) {
+    if (field.source === 'custom') return field.value || 'نمونه';
+    if (field.source === 'sequenceNumber') return toPersianDigits((field.value||'') + (field.startNumber||1));
+    if (field.source === 'currentDate') return getTodayJalaliString();
+    if (field.source === 'fullName') return 'نام و نام خانوادگی';
+    if (field.source === 'firstName') return 'نام';
+    if (field.source === 'lastName') return 'نام خانوادگی';
+    if (field.source === 'nationalId') return '۱۲۳۴۵۶۷۸۹۰';
+    if (field.source === 'code') return '۱۲۳۴۵۶';
+    if (field.source === 'number') return '۱';
+    if (field.source && field.source.startsWith('cf:')) {
+        const cf = employeeCustomFields.find(c => 'cf:'+c.id === field.source);
+        return cf ? cf.label : 'نمونه';
+    }
+    return sampleTextInput.value || 'نمونه';
+}
+
+function applyWrapPreviewStyle(el, item, scaleX) {
+    if (!item.wrapEnabled) return;
+    el.classList.add('wrap-box-active');
+    el.style.whiteSpace = 'normal';
+    el.style.wordBreak = 'break-word';
+    el.style.maxWidth = Math.max(20, item.wrapWidth * scaleX) + 'px';
+    el.style.textAlign = item.align || 'center';
+    el.style.display = '-webkit-box';
+    el.style.webkitBoxOrient = 'vertical';
+    el.style.webkitLineClamp = String(item.wrapLines || 3);
+    el.style.overflow = 'hidden';
+    el.style.lineHeight = '1.3';
+}
+
+// دستگیره‌ی تغییر اندازه‌ی کادر چندخطی: با کشیدن آن می‌توان مستقیماً روی تصویر
+// عرض کادر (افقی) و تعداد خط مجاز (عمودی) را تنظیم کرد تا متن از کادر بیرون نزند.
+function createWrapResizeHandle(item, idx, containerEl) {
+    const handle = document.createElement('div');
+    handle.className = 'wrap-resize-handle';
+    handle.title = 'برای تغییر عرض و تعداد خط کادر بکشید';
+
+    ['mousedown', 'touchstart'].forEach(evt => {
+        handle.addEventListener(evt, e => e.stopPropagation(), { passive: false });
+    });
+
+    handle.addEventListener('pointerdown', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const boxEl = handle.parentElement;
+        const startX = e.clientX, startY = e.clientY;
+        const startWidth = item.wrapWidth || 300;
+        const startLines = item.wrapLines || 3;
+
+        function onMove(ev) {
+            const scaleX = previewImg.offsetWidth / templateImage.width;
+            const scaleY = previewImg.offsetHeight / templateImage.height;
+            const dxUnits = (ev.clientX - startX) / scaleX;
+            const dyUnits = (ev.clientY - startY) / scaleY;
+            const lineHeightUnits = (item.fontSize || 24) * 1.35;
+            item.wrapWidth = Math.max(30, Math.round(startWidth + dxUnits));
+            item.wrapLines = Math.max(1, Math.min(10, Math.round(startLines + dyUnits / lineHeightUnits)));
+
+            if (boxEl) {
+                boxEl.style.maxWidth = Math.max(20, item.wrapWidth * scaleX) + 'px';
+                boxEl.style.webkitLineClamp = String(item.wrapLines);
+            }
+            const widthInput = containerEl.querySelector(`.field-wrap-width[data-index="${idx}"]`);
+            const linesInput = containerEl.querySelector(`.field-wrap-lines[data-index="${idx}"]`);
+            if (widthInput) widthInput.value = item.wrapWidth;
+            if (linesInput) linesInput.value = item.wrapLines;
+        }
+        function onUp() {
+            document.removeEventListener('pointermove', onMove);
+            document.removeEventListener('pointerup', onUp);
+            updateOverlay();
+            scheduleSave();
+        }
+        document.addEventListener('pointermove', onMove);
+        document.addEventListener('pointerup', onUp);
+    });
+
+    return handle;
+}
+
+function updateOverlay() {
+    previewOverlay.innerHTML = '';
+    if (!templateImage) return;
+    const scaleX = previewImg.offsetWidth / templateImage.width;
+    const scaleY = previewImg.offsetHeight / templateImage.height;
+
+    if (templateType === 'table') { updateTableOverlay(scaleX, scaleY); return; }
+
+    fields.forEach((field, idx) => {
+        if (field.x === null || field.y === null) return;
+        const el = document.createElement('div');
+        el.className = 'drag-item';
+        el.dataset.fieldIndex = idx;
+        el.dataset.type = 'field';
+        el.style.left = (field.x * scaleX) + 'px';
+        el.style.top = (field.y * scaleY) + 'px';
+        el.style.fontSize = field.fontSize + 'px';
+        el.style.color = field.color || '#1e3c72';
+        el.style.fontFamily = field.fontFamily || "'B Nazanin'";
+        el.style.transform = field.align === 'right' ? 'translate(-100%, -50%)' : field.align === 'left' ? 'translate(0%, -50%)' : 'translate(-50%, -50%)';
+        el.textContent = sampleValueForField(field);
+        applyWrapPreviewStyle(el, field, scaleX);
+
+        const label = document.createElement('div');
+        label.className = 'item-label';
+        label.textContent = `ف${idx+1}`;
+        el.appendChild(label);
+
+        const sizeHint = document.createElement('div');
+        sizeHint.className = 'size-hint';
+        sizeHint.textContent = field.fontSize + 'px';
+        el.appendChild(sizeHint);
+
+        if (field.wrapEnabled) el.appendChild(createWrapResizeHandle(field, idx, fieldsContainer));
+
+        previewOverlay.appendChild(el);
+    });
+
+    if (signatureData && sigPosition.x !== null && sigPosition.y !== null) {
+        const el = document.createElement('div');
+        el.className = 'drag-item';
+        el.dataset.type = 'signature';
+        el.style.left = (sigPosition.x * scaleX) + 'px';
+        el.style.top = (sigPosition.y * scaleY) + 'px';
+        el.style.transform = 'translate(-50%, -50%)';
+        el.style.background = 'rgba(255,255,255,0.5)';
+        el.style.border = '2px dashed #f39c12';
+        el.style.padding = '4px';
+        el.style.borderRadius = '8px';
+        const img = document.createElement('img');
+        img.src = signatureData;
+        img.style.maxHeight = '60px';
+        img.style.maxWidth = '100px';
+        img.style.display = 'block';
+        el.appendChild(img);
+        const label = document.createElement('div');
+        label.className = 'item-label';
+        label.textContent = 'مهر';
+        el.appendChild(label);
+        previewOverlay.appendChild(el);
+    }
+    setupDragAndScroll();
+}
+
+function updateTableOverlay(scaleX, scaleY) {
+    // خطوط راهنمای ردیف‌ها
+    const anyPositioned = columns.find(c => c.x !== null && c.y !== null);
+    if (anyPositioned && tableConfig.rowHeight) {
+        const baseY = anyPositioned.y;
+        for (let i = 0; i < tableConfig.numRows; i++) {
+            const y = (baseY + tableConfig.rowHeight * i) * scaleY;
+            if (y > previewImg.offsetHeight) break;
+            const line = document.createElement('div');
+            line.className = 'row-guide-line';
+            line.style.top = y + 'px';
+            const rn = document.createElement('span');
+            rn.className = 'rn';
+            rn.textContent = toPersianDigits(tableConfig.startRowNumber + i);
+            line.appendChild(rn);
+            previewOverlay.appendChild(line);
+        }
+    }
+
+    columns.forEach((col, idx) => {
+        if (col.x === null || col.y === null) return;
+        const el = document.createElement('div');
+        el.className = 'drag-item';
+        el.dataset.colIndex = idx;
+        el.dataset.type = 'column';
+        el.style.left = (col.x * scaleX) + 'px';
+        el.style.top = (col.y * scaleY) + 'px';
+        el.style.fontSize = col.fontSize + 'px';
+        el.style.color = col.color || '#1e3c72';
+        el.style.fontFamily = col.fontFamily || "'B Nazanin'";
+        el.style.transform = col.align === 'right' ? 'translate(-100%, -50%)' : col.align === 'left' ? 'translate(0%, -50%)' : 'translate(-50%, -50%)';
+        el.textContent = sampleValueForColumn(col);
+        applyWrapPreviewStyle(el, col, scaleX);
+        const label = document.createElement('div');
+        label.className = 'item-label';
+        label.textContent = col.label || `ستون ${idx+1}`;
+        el.appendChild(label);
+        if (col.wrapEnabled) el.appendChild(createWrapResizeHandle(col, idx, columnsContainer));
+        previewOverlay.appendChild(el);
+    });
+
+    fixedFields.forEach((ff, idx) => {
+        if (ff.x === null || ff.y === null) return;
+        const el = document.createElement('div');
+        el.className = 'drag-item';
+        el.dataset.fixedIndex = idx;
+        el.dataset.type = 'fixed';
+        el.style.left = (ff.x * scaleX) + 'px';
+        el.style.top = (ff.y * scaleY) + 'px';
+        el.style.fontSize = ff.fontSize + 'px';
+        el.style.color = ff.color || '#1e3c72';
+        el.style.fontFamily = ff.fontFamily || "'B Nazanin'";
+        el.style.transform = ff.align === 'right' ? 'translate(-100%, -50%)' : ff.align === 'left' ? 'translate(0%, -50%)' : 'translate(-50%, -50%)';
+        el.textContent = ff.source === 'custom' ? (ff.value || 'متن ثابت') : ff.source === 'currentDate' ? getTodayJalaliString() : 'صفحه ۱ از ۱';
+        const label = document.createElement('div');
+        label.className = 'item-label';
+        label.textContent = '🏷️ ثابت';
+        el.appendChild(label);
+        previewOverlay.appendChild(el);
+    });
+
+    if (signatureData && sigPosition.x !== null && sigPosition.y !== null) {
+        const el = document.createElement('div');
+        el.className = 'drag-item';
+        el.dataset.type = 'signature';
+        el.style.left = (sigPosition.x * scaleX) + 'px';
+        el.style.top = (sigPosition.y * scaleY) + 'px';
+        el.style.transform = 'translate(-50%, -50%)';
+        el.style.background = 'rgba(255,255,255,0.5)';
+        el.style.border = '2px dashed #f39c12';
+        el.style.padding = '4px';
+        el.style.borderRadius = '8px';
+        const img = document.createElement('img');
+        img.src = signatureData;
+        img.style.maxHeight = '60px';
+        img.style.maxWidth = '100px';
+        img.style.display = 'block';
+        el.appendChild(img);
+        const sigLabel = document.createElement('div');
+        sigLabel.className = 'item-label';
+        sigLabel.textContent = 'مهر';
+        el.appendChild(sigLabel);
+        previewOverlay.appendChild(el);
+    }
+    setupDragAndScroll();
+}
+
+function sampleValueForColumn(col) {
+    if (col.source === 'custom') return col.value || 'نمونه';
+    if (col.source === 'currentDate') return getTodayJalaliString();
+    if (col.source === 'rowNumber') return toPersianDigits(tableConfig.startRowNumber);
+    if (col.source === 'fullName') return 'نام و نام‌خانوادگی';
+    if (col.source === 'firstName') return 'نام';
+    if (col.source === 'lastName') return 'نام خانوادگی';
+    if (col.source === 'nationalId') return '۱۲۳۴۵۶۷۸۹۰';
+    if (col.source === 'code') return '۱۲۳۴۵۶';
+    if (col.source === 'number') return '۱';
+    if (col.source === 'position') return 'آموزگار';
+    if (col.source === 'note') return '۱۴۰۵/۰۶/۰۱';
+    if (col.source && col.source.startsWith('cf:')) {
+        const cf = employeeCustomFields.find(c => 'cf:'+c.id === col.source);
+        return cf ? cf.label : 'نمونه';
+    }
+    return 'نمونه';
+}
+
+function setupDragAndScroll() {
+    previewOverlay.querySelectorAll('.drag-item').forEach(item => {
+        item.removeEventListener('mousedown', onDragStart);
+        item.removeEventListener('wheel', onWheel);
+        item.removeEventListener('contextmenu', onContextMenu);
+        item.removeEventListener('touchstart', onTouchStart);
+        item.addEventListener('mousedown', onDragStart);
+        item.addEventListener('wheel', onWheel, { passive:false });
+        item.addEventListener('contextmenu', onContextMenu);
+        item.addEventListener('touchstart', onTouchStart, { passive:false });
+    });
+}
+
+// --- پشتیبانی از گوشی/تبلت (لمسی) ---
+// یک انگشت = جابجایی موقعیت (مثل کشیدن با ماوس) — برای همه‌ی موارد از جمله مهر/امضا
+// دو انگشت (پینچ) = تغییر اندازه قلم / اندازه مهر (مثل اسکرول ماوس)
+let pinchData = null;
+
+function getItemCurrentSize(item) {
+    const type = item.dataset.type;
+    if (type === 'field') return fields[parseInt(item.dataset.fieldIndex)].fontSize || 30;
+    if (type === 'column') return columns[parseInt(item.dataset.colIndex)].fontSize || 22;
+    if (type === 'fixed') return fixedFields[parseInt(item.dataset.fixedIndex)].fontSize || 24;
+    if (type === 'signature') return sigSizePercent;
+    return 30;
+}
+
+function applyItemSize(item, size) {
+    const type = item.dataset.type;
+    if (type === 'field') {
+        const idx = parseInt(item.dataset.fieldIndex);
+        fields[idx].fontSize = Math.max(10, Math.min(120, Math.round(size)));
+        item.style.fontSize = fields[idx].fontSize + 'px';
+        const hint = item.querySelector('.size-hint'); if (hint) hint.textContent = fields[idx].fontSize + 'px';
+    } else if (type === 'column') {
+        const idx = parseInt(item.dataset.colIndex);
+        columns[idx].fontSize = Math.max(8, Math.min(80, Math.round(size)));
+        item.style.fontSize = columns[idx].fontSize + 'px';
+    } else if (type === 'fixed') {
+        const idx = parseInt(item.dataset.fixedIndex);
+        fixedFields[idx].fontSize = Math.max(8, Math.min(100, Math.round(size)));
+        item.style.fontSize = fixedFields[idx].fontSize + 'px';
+    } else if (type === 'signature') {
+        sigSizePercent = Math.max(20, Math.min(300, Math.round(size)));
+        sigSizeSlider.value = sigSizePercent; sigSizeLabel.textContent = sigSizePercent + '%';
+        templates[currentTemplateIndex].sigSizePercent = sigSizePercent;
+        updateOverlay();
+    }
+}
+
+function touchDistance(t1, t2) {
+    const dx = t1.clientX - t2.clientX, dy = t1.clientY - t2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+}
+
+function onTouchStart(e) {
+    const item = e.currentTarget;
+    if (e.touches.length === 1) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const rect = item.getBoundingClientRect();
+        dragData = { item, type: item.dataset.type, index: item.dataset.fieldIndex, offsetX: touch.clientX - rect.left, offsetY: touch.clientY - rect.top };
+        item.classList.add('dragging');
+        document.addEventListener('touchmove', onTouchMove, { passive:false });
+        document.addEventListener('touchend', onTouchEnd);
+        document.addEventListener('touchcancel', onTouchEnd);
+    } else if (e.touches.length === 2) {
+        e.preventDefault();
+        if (dragData) { dragData.item.classList.remove('dragging'); dragData = null; }
+        pinchData = { item, initialDist: touchDistance(e.touches[0], e.touches[1]), initialSize: getItemCurrentSize(item) };
+    }
+}
+
+function onTouchMove(e) {
+    if (e.touches.length === 2 && pinchData) {
+        e.preventDefault();
+        const dist = touchDistance(e.touches[0], e.touches[1]);
+        const ratio = dist / pinchData.initialDist;
+        applyItemSize(pinchData.item, pinchData.initialSize * ratio);
+        return;
+    }
+    if (dragData && e.touches.length === 1) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        onDragMove({ clientX: touch.clientX, clientY: touch.clientY });
+    }
+}
+
+function onTouchEnd(e) {
+    if (e.touches.length === 0) {
+        document.removeEventListener('touchmove', onTouchMove);
+        document.removeEventListener('touchend', onTouchEnd);
+        document.removeEventListener('touchcancel', onTouchEnd);
+    }
+    if (pinchData) { pinchData = null; scheduleSave(); }
+    if (dragData) { onDragEnd(); }
+}
+
+function onDragStart(e) {
+    e.preventDefault();
+    const item = e.currentTarget;
+    const rect = item.getBoundingClientRect();
+    dragData = { item, type: item.dataset.type, index: item.dataset.fieldIndex, offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top };
+    item.classList.add('dragging');
+    document.addEventListener('mousemove', onDragMove);
+    document.addEventListener('mouseup', onDragEnd);
+}
+
+function onDragMove(e) {
+    if (!dragData) return;
+    const { item, type, index, offsetX, offsetY } = dragData;
+    const wrapperRect = document.getElementById('previewWrapper').getBoundingClientRect();
+    let newX = Math.max(0, Math.min(e.clientX - wrapperRect.left - offsetX, previewImg.offsetWidth));
+    let newY = Math.max(0, Math.min(e.clientY - wrapperRect.top - offsetY, previewImg.offsetHeight));
+    item.style.left = newX + 'px';
+    item.style.top = newY + 'px';
+    const scaleX = previewImg.offsetWidth / templateImage.width;
+    const scaleY = previewImg.offsetHeight / templateImage.height;
+    const realX = newX / scaleX, realY = newY / scaleY;
+    if (type === 'field' && index !== undefined) { fields[parseInt(index)].x = realX; fields[parseInt(index)].y = realY; }
+    else if (type === 'column') { const idx = parseInt(item.dataset.colIndex); columns[idx].x = realX; columns[idx].y = realY; }
+    else if (type === 'fixed') { const idx = parseInt(item.dataset.fixedIndex); fixedFields[idx].x = realX; fixedFields[idx].y = realY; }
+    else if (type === 'signature') { sigPosition.x = realX; sigPosition.y = realY; }
+    updateCoordStatus();
+}
+
+function onDragEnd() {
+    if (dragData) { dragData.item.classList.remove('dragging'); dragData = null; }
+    document.removeEventListener('mousemove', onDragMove);
+    document.removeEventListener('mouseup', onDragEnd);
+    if (templateType === 'table') { renderColumns(); renderFixedFields(); } else renderFields();
+    updateCoordStatus(); scheduleSave();
+}
+
+function onWheel(e) {
+    e.preventDefault();
+    const item = e.currentTarget;
+    const type = item.dataset.type, index = item.dataset.fieldIndex;
+    const delta = e.deltaY > 0 ? -2 : 2;
+    if (type === 'field' && index !== undefined) {
+        const idx = parseInt(index);
+        fields[idx].fontSize = Math.max(10, Math.min(120, (fields[idx].fontSize||30) + delta));
+        item.style.fontSize = fields[idx].fontSize + 'px';
+        const hint = item.querySelector('.size-hint'); if (hint) hint.textContent = fields[idx].fontSize + 'px';
+    } else if (type === 'column') {
+        const idx = parseInt(item.dataset.colIndex);
+        columns[idx].fontSize = Math.max(8, Math.min(80, (columns[idx].fontSize||22) + delta));
+        item.style.fontSize = columns[idx].fontSize + 'px';
+    } else if (type === 'fixed') {
+        const idx = parseInt(item.dataset.fixedIndex);
+        fixedFields[idx].fontSize = Math.max(8, Math.min(100, (fixedFields[idx].fontSize||24) + delta));
+        item.style.fontSize = fixedFields[idx].fontSize + 'px';
+    } else if (type === 'signature') {
+        sigSizePercent = Math.max(20, Math.min(300, Math.round(sigSizePercent + delta*1.5)));
+        sigSizeSlider.value = sigSizePercent; sigSizeLabel.textContent = sigSizePercent + '%';
+        templates[currentTemplateIndex].sigSizePercent = sigSizePercent;
+        updateOverlay();
+    }
+    scheduleSave();
+}
+
+function onContextMenu(e) {
+    e.preventDefault();
+    const item = e.currentTarget;
+    const type = item.dataset.type, index = item.dataset.fieldIndex;
+    if (type === 'field' && index !== undefined) {
+        const idx = parseInt(index);
+        if (confirm(`آیا موقعیت فیلد شماره ${idx+1} حذف شود؟`)) {
+            fields[idx].x = null; fields[idx].y = null;
+            renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+        }
+    } else if (type === 'column') {
+        const idx = parseInt(item.dataset.colIndex);
+        if (confirm(`آیا موقعیت ستون «${columns[idx].label||idx+1}» حذف شود؟`)) {
+            columns[idx].x = null; columns[idx].y = null;
+            renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
+        }
+    } else if (type === 'fixed') {
+        const idx = parseInt(item.dataset.fixedIndex);
+        if (confirm('آیا موقعیت این فیلد ثابت حذف شود؟')) {
+            fixedFields[idx].x = null; fixedFields[idx].y = null;
+            renderFixedFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+        }
+    } else if (type === 'signature') {
+        if (confirm('آیا موقعیت مهر حذف شود؟')) { sigPosition.x = null; sigPosition.y = null; updateOverlay(); updateCoordStatus(); scheduleSave(); }
+    }
+}
+
+function updateCoordStatus() {
+    const sigSet = sigPosition.x !== null && sigPosition.y !== null;
+    if (templateType === 'table') {
+        const count = columns.filter(c => c.x !== null && c.y !== null).length;
+        const fcount = fixedFields.filter(f => f.x !== null && f.y !== null).length;
+        coordStatus.textContent = `ستون‌ها: ${toPersianDigits(count)}/${toPersianDigits(columns.length)} • فیلد ثابت: ${toPersianDigits(fcount)}/${toPersianDigits(fixedFields.length)} • ارتفاع ردیف: ${toPersianDigits(tableConfig.rowHeight)}px${signatureData ? (sigSet ? ' • مهر: ✅' : ' • مهر: ❌') : ''}`;
+    } else {
+        const count = fields.filter(f => f.x !== null && f.y !== null).length;
+        coordStatus.textContent = `فیلدها: ${count}/${fields.length} تنظیم شده${sigSet ? ' • مهر: ✅' : ' • مهر: ❌'}`;
+    }
+    sigCoordBadge.textContent = sigSet ? '📍 مهر ثبت شد' : 'موقعیت مهر: روی تصویر کلیک کنید';
+    sigCoordBadge.className = `coord-badge ${sigSet?'active':''}`;
+}
+
+// =====================================================================
+// بارگذاری تصویر قالب و مهر
+// =====================================================================
+document.getElementById('templateImageInput').addEventListener('change', function(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+            templateImage = img;
+            previewImg.src = ev.target.result; previewImg.style.display = 'block'; previewHint.style.display = 'none';
+            fields.forEach(f => { f.x = null; f.y = null; });
+            columns.forEach(c => { c.x = null; c.y = null; });
+            fixedFields.forEach(ff => { ff.x = null; ff.y = null; });
+            sigPosition.x = null; sigPosition.y = null;
+            const t = templates[currentTemplateIndex];
+            t.imageDataURL = ev.target.result; t.imageWidth = img.width; t.imageHeight = img.height;
+            renderFields(); renderColumns(); renderFixedFields(); updateOverlay(); updateCoordStatus(); clearGeneratedForms(); scheduleSave();
+        };
+        img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+
+previewImg.addEventListener('click', function(e) {
+    if (!templateImage) return;
+    const rect = previewImg.getBoundingClientRect();
+    const scaleX = templateImage.width / previewImg.offsetWidth;
+    const scaleY = templateImage.height / previewImg.offsetHeight;
+    const x = Math.round((e.clientX - rect.left) * scaleX);
+    const y = Math.round((e.clientY - rect.top) * scaleY);
+
+    if (calibration.active) {
+        if (calibration.clicksLeft === 2) {
+            calibration.firstY = y;
+            calibration.clicksLeft = 1;
+            calibrateStatus.textContent = 'حالا روی همان ستون در ردیف دوم کلیک کنید...';
+        } else if (calibration.clicksLeft === 1) {
+            const rh = Math.abs(y - calibration.firstY);
+            if (rh < 3) { alert('فاصله انتخابی خیلی کم است. دوباره تلاش کنید.'); }
+            else { tableConfig.rowHeight = rh; tblRowHeight.value = rh; }
+            calibration = { active:false, clicksLeft:0, firstY:null };
+            calibrateStatus.textContent = '';
+            previewImg.classList.remove('calibrate-active');
+            updateOverlay(); updateCoordStatus(); scheduleSave();
+        }
+        return;
+    }
+
+    if (templateType === 'table') {
+        const emptyCol = columns.find(c => c.x === null || c.y === null);
+        if (emptyCol) { emptyCol.x = x; emptyCol.y = y; renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave(); return; }
+        const emptyFixed = fixedFields.find(ff => ff.x === null || ff.y === null);
+        if (emptyFixed) { emptyFixed.x = x; emptyFixed.y = y; renderFixedFields(); updateOverlay(); updateCoordStatus(); scheduleSave(); return; }
+        if (signatureData && (sigPosition.x === null || sigPosition.y === null)) { sigPosition.x = x; sigPosition.y = y; updateOverlay(); updateCoordStatus(); scheduleSave(); return; }
+        alert(`همه ستون‌ها، فیلدهای ثابت${signatureData ? ' و مهر' : ''} موقعیت دارند. برای تغییر، روی متن یا مهر مورد نظر کلیک راست کنید و حذف را انتخاب کنید.`);
+        return;
+    }
+
+    const emptyField = fields.find(f => f.x === null || f.y === null);
+    if (emptyField) { emptyField.x = x; emptyField.y = y; renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave(); return; }
+    if (sigPosition.x === null || sigPosition.y === null) { sigPosition.x = x; sigPosition.y = y; updateOverlay(); updateCoordStatus(); scheduleSave(); return; }
+    alert('همه فیلدها و مهر موقعیت دارند. برای تغییر، روی متن مورد نظر کلیک راست کنید و حذف را انتخاب کنید.');
+});
+
+document.getElementById('resetCoordsBtn').addEventListener('click', function() {
+    fields.forEach(f => { f.x = null; f.y = null; });
+    columns.forEach(c => { c.x = null; c.y = null; });
+            fixedFields.forEach(ff => { ff.x = null; ff.y = null; });
+    sigPosition.x = null; sigPosition.y = null;
+    renderFields(); renderColumns(); renderFixedFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
+document.getElementById('clearImageBtn').addEventListener('click', function() {
+    document.getElementById('templateImageInput').value = '';
+    templateImage = null;
+    previewImg.style.display = 'none'; previewHint.style.display = 'block';
+    fields.forEach(f => { f.x = null; f.y = null; });
+    columns.forEach(c => { c.x = null; c.y = null; });
+            fixedFields.forEach(ff => { ff.x = null; ff.y = null; });
+    sigPosition.x = null; sigPosition.y = null;
+    const t = templates[currentTemplateIndex];
+    t.imageDataURL = null; t.imageWidth = 0; t.imageHeight = 0;
+    renderFields(); renderColumns(); renderFixedFields(); updateOverlay(); updateCoordStatus(); clearGeneratedForms(); scheduleSave();
+});
+
+document.getElementById('addFieldBtn').addEventListener('click', function() {
+    fields.push({ id:'f'+Date.now(), source:'custom', value:'', x:null, y:null, fontSize:30, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', startNumber:1, label:'فیلد جدید' });
+    renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
+document.getElementById('removeFieldBtn').addEventListener('click', function() {
+    if (fields.length <= 1) { alert('حداقل یک فیلد باید باقی بماند.'); return; }
+    fields.pop(); renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
+document.getElementById('resetSigPosBtn').addEventListener('click', function() {
+    sigPosition.x = null; sigPosition.y = null; updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
+sampleTextInput.addEventListener('input', updateOverlay);
+
+document.getElementById('signatureImageInput').addEventListener('change', function(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        signatureData = ev.target.result;
+        sigPreview.src = signatureData; sigPreview.style.display = 'block';
+        templates[currentTemplateIndex].signatureData = signatureData;
+        updateOverlay(); scheduleSave();
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById('clearSigBtn').addEventListener('click', function() {
+    signatureData = null;
+    document.getElementById('signatureImageInput').value = '';
+    sigPreview.style.display = 'none'; sigPreview.src = '';
+    templates[currentTemplateIndex].signatureData = null;
+    updateOverlay(); scheduleSave();
+});
+
+sigSizeSlider.addEventListener('input', function() {
+    sigSizePercent = parseInt(this.value);
+    sigSizeLabel.textContent = sigSizePercent + '%';
+    templates[currentTemplateIndex].sigSizePercent = sigSizePercent;
+    updateOverlay(); scheduleSave();
+});
+
+window.addEventListener('resize', debounce(updateOverlay, 200));
+
+// =====================================================================
+// لیست همکاران — جدول قابل ویرایش مستقیم + جستجو
+// =====================================================================
+function matchesSearch(emp, term) {
+    if (!term) return true;
+    term = term.trim().toLowerCase();
+    const builtinValues = Object.keys(MEMBER_FIELD_DEFS).map(k => emp[k]);
+    const customValues = employeeCustomFields.map(cf => emp[cf.id]);
+    return builtinValues.concat(customValues)
+        .some(v => (v||'').toString().toLowerCase().includes(term));
+}
+
+function deleteCustomField(cfId) {
+    const cf = employeeCustomFields.find(c => c.id === cfId);
+    if (!cf) return;
+    if (!confirm(`فیلد «${cf.label}» حذف شود؟ (مقادیر ثبت‌شده برای همکاران هم از این فیلد پاک می‌شود)`)) return;
+    employeeCustomFields = employeeCustomFields.filter(c => c.id !== cfId);
+    renderMembers();
+    scheduleSave();
+}
+
+let customFieldsChipsExpanded = false;
+
+function renderCustomFieldsChips() {
+    const row = document.getElementById('customFieldsChipsRow');
+    const container = document.getElementById('customFieldsChipsContainer');
+    const countLabel = document.getElementById('customFieldsCountLabel');
+    if (!employeeCustomFields.length) { row.style.display = 'none'; container.innerHTML = ''; return; }
+    row.style.display = 'block';
+    countLabel.textContent = toPersianDigits(employeeCustomFields.length);
+    container.style.display = customFieldsChipsExpanded ? 'flex' : 'none';
+    document.getElementById('customFieldsChevron').textContent = customFieldsChipsExpanded ? '▴' : '▾';
+    container.innerHTML = employeeCustomFields.map(cf =>
+        `<span class="custom-field-chip">${cf.label}<button data-cfid="${cf.id}" title="حذف فیلد">✖</button></span>`
+    ).join('');
+    container.querySelectorAll('button[data-cfid]').forEach(btn => {
+        btn.addEventListener('click', function() { deleteCustomField(this.dataset.cfid); });
+    });
+}
+
+document.getElementById('customFieldsToggleBtn').addEventListener('click', function() {
+    customFieldsChipsExpanded = !customFieldsChipsExpanded;
+    renderCustomFieldsChips();
+});
+
+function syncMemberColumnOrder() {
+    const validKeys = Object.keys(MEMBER_FIELD_DEFS).concat(employeeCustomFields.map(cf => cf.id));
+    // حذف کلیدهایی که دیگر وجود ندارند (مثلاً فیلد دلخواه حذف‌شده)
+    memberColumnOrder = memberColumnOrder.filter(k => validKeys.includes(k));
+    // افزودن کلیدهای جدیدی که هنوز در ترتیب نیستند (مثل فیلد دلخواه تازه اضافه‌شده)
+    validKeys.forEach(k => { if (!memberColumnOrder.includes(k)) memberColumnOrder.push(k); });
+}
+
+function getMemberColumnDef(key) {
+    if (MEMBER_FIELD_DEFS[key]) return MEMBER_FIELD_DEFS[key];
+    const cf = employeeCustomFields.find(c => c.id === key);
+    return cf ? { label: cf.label, placeholder: '', custom: true } : null;
+}
+
+function moveMemberColumn(key, dir) {
+    const idx = memberColumnOrder.indexOf(key);
+    const newIdx = idx + dir;
+    if (idx === -1 || newIdx < 0 || newIdx >= memberColumnOrder.length) return;
+    [memberColumnOrder[idx], memberColumnOrder[newIdx]] = [memberColumnOrder[newIdx], memberColumnOrder[idx]];
+    renderMembers();
+    scheduleSave();
+}
+
+function moveEmployeeRow(index, action) {
+    const term = employeeSearch.value;
+    const visibleIndices = employees.map((e, i) => i).filter(i => matchesSearch(employees[i], term));
+    const pos = visibleIndices.indexOf(index);
+    if (pos === -1) return;
+    if (action === 'top') {
+        if (pos === 0) return;
+        const firstVisibleOriginalIndex = visibleIndices[0];
+        const [emp] = employees.splice(index, 1);
+        employees.splice(firstVisibleOriginalIndex, 0, emp);
+    } else {
+        const dir = action === 'up' ? -1 : 1;
+        const newPos = pos + dir;
+        if (newPos < 0 || newPos >= visibleIndices.length) return;
+        const otherIndex = visibleIndices[newPos];
+        [employees[index], employees[otherIndex]] = [employees[otherIndex], employees[index]];
+    }
+    renderMembers();
+    scheduleSave();
+}
+
+function renderMembers() {
+    syncMemberColumnOrder();
+    // ساخت سرصفحه: انتخاب (اول) • # • ستون‌های قابل‌جابه‌جایی • حذف (آخر)
+    const headerRow = document.getElementById('membersHeaderRow');
+    let headerHtml = `<th style="width:50px;">انتخاب</th><th style="width:36px;">#</th>`;
+    memberColumnOrder.forEach((key, i) => {
+        const def = getMemberColumnDef(key);
+        if (!def) return;
+        const isFirst = i === 0, isLast = i === memberColumnOrder.length - 1;
+        const delBtn = def.custom ? `<button class="clear-btn" data-cfid="${key}" style="font-size:0.65rem; color:#fff; margin-right:3px;" title="حذف این فیلد">✖</button>` : '';
+        headerHtml += `<th>${def.label}${delBtn}
+            <div class="col-move-btns">
+                <button class="col-move-btn" data-key="${key}" data-dir="1" ${isLast?'disabled':''} title="جابه‌جایی به راست">➡</button>
+                <button class="col-move-btn" data-key="${key}" data-dir="-1" ${isFirst?'disabled':''} title="جابه‌جایی به چپ">⬅</button>
+            </div>
+        </th>`;
+    });
+    headerHtml += `<th style="width:50px;">حذف</th>`;
+    headerRow.innerHTML = headerHtml;
+    headerRow.querySelectorAll('button[data-cfid]').forEach(btn => {
+        btn.addEventListener('click', function() { deleteCustomField(this.dataset.cfid); });
+    });
+    headerRow.querySelectorAll('.col-move-btn').forEach(btn => {
+        btn.addEventListener('click', function() { moveMemberColumn(this.dataset.key, parseInt(this.dataset.dir)); });
+    });
+    renderCustomFieldsChips();
+
+    membersBody.innerHTML = '';
+    const term = employeeSearch.value;
+    const visibleIndices = employees.map((e, i) => i).filter(i => matchesSearch(employees[i], term));
+    visibleIndices.forEach((index, vPos) => {
+        const emp = employees[index];
+        const tr = document.createElement('tr');
+        const cellsHtml = memberColumnOrder.map(key => {
+            const def = getMemberColumnDef(key);
+            if (!def) return '';
+            const val = emp[key] || '';
+            return `<td><input type="text" data-index="${index}" data-key="${key}" value="${val}" placeholder="${def.placeholder || ''}" /></td>`;
+        }).join('');
+        const isFirstVisible = vPos === 0, isLastVisible = vPos === visibleIndices.length - 1;
+        tr.innerHTML = `
+            <td><input type="checkbox" class="member-check" data-index="${index}" ${emp._checked ? 'checked' : ''} /></td>
+            <td>
+                <div class="row-num">${index+1}</div>
+                <div class="row-move-btns">
+                    <button class="row-move-btn" data-index="${index}" data-action="top" ${isFirstVisible?'disabled':''} title="انتقال به ردیف اول">⏫</button>
+                    <div class="row-move-pair">
+                        <button class="row-move-btn" data-index="${index}" data-action="up" ${isFirstVisible?'disabled':''} title="یک ردیف بالا">⬆</button>
+                        <button class="row-move-btn" data-index="${index}" data-action="down" ${isLastVisible?'disabled':''} title="یک ردیف پایین">⬇</button>
+                    </div>
+                </div>
+            </td>
+            ${cellsHtml}
+            <td><button class="btn-sm btn-del" data-index="${index}">🗑️</button></td>
+        `;
+        membersBody.appendChild(tr);
+    });
+
+    membersBody.querySelectorAll('.row-move-btn').forEach(btn => {
+        btn.addEventListener('click', function() { moveEmployeeRow(parseInt(this.dataset.index), this.dataset.action); });
+    });
+
+    membersBody.querySelectorAll('input[type="text"]').forEach(inp => {
+        inp.addEventListener('input', function() {
+            const idx = parseInt(this.dataset.index);
+            employees[idx][this.dataset.key] = this.value;
+            scheduleSave();
+        });
+    });
+    membersBody.querySelectorAll('.member-check').forEach(cb => {
+        cb.addEventListener('change', function() {
+            employees[parseInt(this.dataset.index)]._checked = this.checked;
+            updateSelectedCount();
+        });
+    });
+    membersBody.querySelectorAll('.btn-del').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const idx = parseInt(this.dataset.index);
+            if (confirm(`حذف "${employees[idx].firstName} ${employees[idx].lastName}"؟`)) {
+                employees.splice(idx, 1); renderMembers(); updateSelectedCount(); scheduleSave();
+            }
+        });
+    });
+    updateSelectedCount();
+}
+
+function updateSelectedCount() {
+    const count = employees.filter(e => e._checked).length;
+    selectedCountSpan.textContent = toPersianDigits(count) + ' نفر انتخاب شده';
+}
+
+function getSelectedEmployees() { return employees.filter(e => e._checked); }
+
+employeeSearch.addEventListener('input', renderMembers);
+
+document.getElementById('selectAllBtn').addEventListener('click', function() {
+    const term = employeeSearch.value;
+    employees.forEach(e => { if (matchesSearch(e, term)) e._checked = true; });
+    renderMembers();
+});
+document.getElementById('deselectAllBtn').addEventListener('click', function() {
+    employees.forEach(e => e._checked = false); renderMembers();
+});
+
+document.getElementById('addCustomFieldBtn').addEventListener('click', function() {
+    const label = prompt('نام فیلد جدید را وارد کنید (مثلاً: تاریخ تولد، سابقه کار، مدرک تحصیلی):');
+    if (!label || !label.trim()) return;
+    const id = 'cf' + Date.now() + Math.floor(Math.random()*1000);
+    employeeCustomFields.push({ id, label: label.trim() });
+    renderMembers();
+    scheduleSave();
+});
+
+document.getElementById('addEmployeeRowBtn').addEventListener('click', function() {
+    employees.push({ firstName:'', lastName:'', nationalId:'', code:'', number: String(employees.length+1), position:'', note:'' });
+    renderMembers(); scheduleSave();
+    const inputs = membersBody.querySelectorAll('input[data-key="firstName"]');
+    if (inputs.length) inputs[inputs.length-1].focus();
+});
+
+// ---------- ورود/خروج اکسل ----------
+document.getElementById('syncFromStaffBtn').addEventListener('click', async function() {
+    if (typeof allStaff === 'undefined') { alert('اطلاعات پنل همکاران در دسترس نیست.'); return; }
+    this.disabled = true; this.textContent = '⏳ در حال دریافت...';
+    try {
+        if (!allStaff.length && typeof loadAllData === 'function') { await loadAllData(); }
+    } catch (e) { /* نادیده گرفتن خطای بارگذاری */ }
+    this.disabled = false; this.textContent = '📥 دریافت از پنل همکاران';
+
+    if (!allStaff.length) { alert('داده‌ای در پنل همکاران یافت نشد. ابتدا از صفحه جستجوی پنل مدیر، اطلاعات را بارگذاری کنید.'); return; }
+
+    const directKeys = ['firstName', 'lastName', 'nationalId', 'position'];
+    const extraKeys = (typeof ALL_FIELDS !== 'undefined' ? ALL_FIELDS : [])
+        .map(f => f.key)
+        .filter(k => !directKeys.includes(k) && k !== 'personnelCode');
+
+    extraKeys.forEach(key => {
+        const cfId = 'staff_' + key;
+        if (!employeeCustomFields.find(cf => cf.id === cfId)) {
+            const def = ALL_FIELDS.find(f => f.key === key);
+            employeeCustomFields.push({ id: cfId, label: def ? def.label : key });
+        }
+    });
+
+    const mapped = allStaff.map((s, idx) => {
+        const emp = { firstName: s.firstName||'', lastName: s.lastName||'', nationalId: s.nationalId||'', code: s.personnelCode||'', number: String(idx+1), position: s.position||'', note: '' };
+        extraKeys.forEach(key => { emp['staff_' + key] = s[key] || ''; });
+        return emp;
+    });
+
+    const replace = confirm(`${toPersianDigits(mapped.length)} نفر از پنل همکاران دریافت شد.\n\nبرای «جایگزینی لیست فعلی» تایید، و برای «افزودن به لیست فعلی» انصراف را بزنید.`);
+    employees = replace ? mapped : employees.concat(mapped);
+    renderMembers();
+    scheduleSave();
+    alert('دریافت اطلاعات از پنل همکاران با موفقیت انجام شد.');
+});
+
+document.getElementById('importExcelBtn').addEventListener('click', () => document.getElementById('importExcelInput').click());
+document.getElementById('importExcelInput').addEventListener('change', function(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        try {
+            const wb = XLSX.read(ev.target.result, { type: 'binary' });
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+            if (!rows.length) { alert('فایل خالی است یا قابل خواندن نیست.'); return; }
+            const keyMap = { 'نام':'firstName', 'نام خانوادگی':'lastName', 'کد ملی':'nationalId', 'کد پرسنلی':'code', 'شماره':'number', 'سمت':'position', 'یادداشت/تاریخ':'note', 'یادداشت':'note' };
+            employeeCustomFields.forEach(cf => { keyMap[cf.label] = cf.id; });
+            const imported = rows.map(row => {
+                const emp = { firstName:'', lastName:'', nationalId:'', code:'', number:'', position:'', note:'' };
+                Object.keys(row).forEach(k => { const mapped = keyMap[k.trim()]; if (mapped) emp[mapped] = String(row[k]).trim(); });
+                return emp;
+            }).filter(e => e.firstName || e.lastName);
+            if (!imported.length) { alert('ستون‌های شناخته‌شده‌ای پیدا نشد. ستون‌های مورد انتظار: نام، نام خانوادگی، کد ملی، کد پرسنلی، شماره'); return; }
+            const mode = confirm(`${imported.length} نفر پیدا شد. برای «جایگزینی لیست فعلی» تایید و برای «افزودن به لیست فعلی» انصراف بزنید.`);
+            if (mode) employees = imported; else employees = employees.concat(imported);
+            renderMembers(); scheduleSave();
+            alert('ورود اطلاعات با موفقیت انجام شد.');
+        } catch (err) { alert('خطا در خواندن فایل: ' + err.message); }
+    };
+    reader.readAsBinaryString(file);
+    this.value = '';
+});
+
+document.getElementById('exportExcelBtn').addEventListener('click', function() {
+    const rows = employees.map(e => {
+        const row = { 'نام': e.firstName, 'نام خانوادگی': e.lastName, 'کد ملی': e.nationalId, 'کد پرسنلی': e.code, 'شماره': e.number, 'سمت': e.position||'', 'یادداشت/تاریخ': e.note||'' };
+        employeeCustomFields.forEach(cf => { row[cf.label] = e[cf.id] || ''; });
+        return row;
+    });
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'همکاران');
+    XLSX.writeFile(wb, `لیست_همکاران_${getTodayJalaliString()}.xlsx`);
+});
+
+// =====================================================================
+// رسم فرم روی canvas برای یک نفر (استفاده مشترک برای پیش‌نمایش و تولید نهایی)
+// =====================================================================
+// =====================================================================
+// رسم متن چندخطی (برای فیلدهایی مثل «شرح وظایف» با متن طولانی)
+// =====================================================================
+function drawWrappedText(ctx, text, x, y, opts) {
+    const maxWidth = Math.max(20, opts.maxWidth || 300);
+    const maxLines = Math.max(1, opts.maxLines || 1);
+    const lineHeight = opts.lineHeight || ((opts.fontSize || 24) * 1.35);
+
+    const words = String(text).split(/\s+/).filter(Boolean);
+    let lines = [];
+    let current = '';
+    for (const word of words) {
+        const test = current ? current + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = word;
+        } else {
+            current = test;
+        }
+    }
+    if (current) lines.push(current);
+    if (!lines.length) lines = [''];
+
+    if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        let last = lines[maxLines - 1];
+        while (last.includes(' ') && ctx.measureText(last + ' …').width > maxWidth) {
+            last = last.slice(0, last.lastIndexOf(' '));
+        }
+        lines[maxLines - 1] = last + ' …';
+    }
+
+    const totalHeight = (lines.length - 1) * lineHeight;
+    const startY = y - totalHeight / 2;
+    lines.forEach((line, i) => ctx.fillText(line, x, startY + i * lineHeight));
+}
+
+// =====================================================================
+function drawFormForEmployee(emp, sequenceIndex, scale) {
+    scale = scale || 2; // برای کیفیت بالاتر خروجی
+    const canvas = document.createElement('canvas');
+    canvas.width = templateImage.width * scale;
+    canvas.height = templateImage.height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.drawImage(templateImage, 0, 0);
+
+    fields.forEach(f => {
+        let text = '';
+        if (f.source === 'custom') text = f.value || '';
+        else if (f.source === 'fullName') text = (emp.firstName||'') + ' ' + (emp.lastName||'');
+        else if (f.source === 'currentDate') text = getTodayJalaliString();
+        else if (f.source === 'sequenceNumber') text = toPersianDigits((f.value||'') + (( (f.startNumber||1) + sequenceIndex )));
+        else if (f.source && f.source.startsWith('cf:')) text = emp[f.source.slice(3)] || '';
+        else text = emp[f.source] || '';
+        if (!text || f.x === null || f.y === null) return;
+        ctx.font = `bold ${f.fontSize}px ${f.fontFamily || "'B Nazanin'"}, Tahoma, sans-serif`;
+        ctx.textAlign = f.align || 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = f.color || '#1e3c72';
+        if (f.wrapEnabled) {
+            drawWrappedText(ctx, text, f.x, f.y, { maxWidth: f.wrapWidth || 300, maxLines: f.wrapLines || 3, fontSize: f.fontSize });
+        } else {
+            ctx.fillText(text, f.x, f.y);
+        }
+    });
+
+    if (signatureData && sigPosition.x !== null && sigPosition.y !== null) {
+        return new Promise(resolve => {
+            const sigImg = new Image();
+            sigImg.onload = function() {
+                const baseSize = templateImage.width * 0.15;
+                const size = baseSize * (sigSizePercent / 100);
+                const ratio = sigImg.height / sigImg.width;
+                const w = size, h = size * ratio;
+                ctx.drawImage(sigImg, sigPosition.x - w/2, sigPosition.y - h/2, w, h);
+                resolve(canvas.toDataURL('image/png'));
+            };
+            sigImg.src = signatureData;
+        });
+    }
+    return Promise.resolve(canvas.toDataURL('image/png'));
+}
+
+function columnValueForEmployee(col, emp, rowNumberForThisRow) {
+    if (col.source === 'custom') return col.value || '';
+    if (col.source === 'currentDate') return getTodayJalaliString();
+    if (col.source === 'rowNumber') return toPersianDigits(rowNumberForThisRow);
+    if (col.source === 'fullName') return `${emp.firstName||''} ${emp.lastName||''}`.trim();
+    if (col.source && col.source.startsWith('cf:')) return emp[col.source.slice(3)] || '';
+    return emp[col.source] || '';
+}
+
+function drawTableFormPage(employeesOnPage, startRowNumberForPage, scale, pageIndex, pageCount) {
+    scale = scale || 2;
+    pageIndex = pageIndex || 0; pageCount = pageCount || 1;
+    const canvas = document.createElement('canvas');
+    canvas.width = templateImage.width * scale;
+    canvas.height = templateImage.height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.drawImage(templateImage, 0, 0);
+
+    const anyPositioned = columns.find(c => c.x !== null && c.y !== null);
+    if (anyPositioned) {
+        const baseY = anyPositioned.y;
+        employeesOnPage.forEach((emp, rowIdx) => {
+            const y = baseY + tableConfig.rowHeight * rowIdx;
+            columns.forEach(col => {
+                if (col.x === null || col.y === null) return;
+                const text = columnValueForEmployee(col, emp, startRowNumberForPage + rowIdx);
+                if (!text) return;
+                ctx.font = `bold ${col.fontSize}px ${col.fontFamily || "'B Nazanin'"}, Tahoma, sans-serif`;
+                ctx.textAlign = col.align || 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = col.color || '#1e3c72';
+                if (col.wrapEnabled) {
+                    drawWrappedText(ctx, text, col.x, y, { maxWidth: col.wrapWidth || 300, maxLines: col.wrapLines || 3, fontSize: col.fontSize });
+                } else {
+                    ctx.fillText(text, col.x, y);
+                }
+            });
+        });
+    }
+
+    fixedFields.forEach(ff => {
+        if (ff.x === null || ff.y === null) return;
+        let text = '';
+        if (ff.source === 'custom') text = ff.value || '';
+        else if (ff.source === 'currentDate') text = getTodayJalaliString();
+        else if (ff.source === 'pageInfo') text = toPersianDigits(`صفحه ${pageIndex+1} از ${pageCount}`);
+        if (!text) return;
+        ctx.font = `bold ${ff.fontSize}px ${ff.fontFamily || "'B Nazanin'"}, Tahoma, sans-serif`;
+        ctx.textAlign = ff.align || 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = ff.color || '#1e3c72';
+        ctx.fillText(text, ff.x, ff.y);
+    });
+
+    if (signatureData && sigPosition.x !== null && sigPosition.y !== null) {
+        return new Promise(resolve => {
+            const sigImg = new Image();
+            sigImg.onload = function() {
+                const baseSize = templateImage.width * 0.15;
+                const size = baseSize * (sigSizePercent / 100);
+                const ratio = sigImg.height / sigImg.width;
+                const w = size, h = size * ratio;
+                ctx.drawImage(sigImg, sigPosition.x - w/2, sigPosition.y - h/2, w, h);
+                resolve(canvas.toDataURL('image/png'));
+            };
+            sigImg.src = signatureData;
+        });
+    }
+    return Promise.resolve(canvas.toDataURL('image/png'));
+}
+
+async function generateTableForms(selected) {
+    const numRows = tableConfig.numRows;
+    const pages = [];
+    for (let i = 0; i < selected.length; i += numRows) pages.push(selected.slice(i, i + numRows));
+    const results = [];
+    for (let p = 0; p < pages.length; p++) {
+        const startRowNum = tableConfig.startRowNumber + p * numRows;
+        const dataURL = await drawTableFormPage(pages[p], startRowNum, 2, p, pages.length);
+        results.push({ name: `صفحه ${toPersianDigits(p+1)} از ${toPersianDigits(pages.length)}`, dataURL, employee:null });
+    }
+    return results;
+}
+
+// =====================================================================
+// پیش‌نمایش تکی
+// =====================================================================
+const previewModal = document.getElementById('previewModal');
+const previewEmployeeSelect = document.getElementById('previewEmployeeSelect');
+const previewImgContainer = document.getElementById('previewImgContainer');
+
+document.getElementById('previewOneBtn').addEventListener('click', function() {
+    if (!templateImage) { alert('ابتدا تصویر قالب را بارگذاری کنید.'); return; }
+
+    if (templateType === 'table') {
+        const missing = columns.filter(c => c.x === null || c.y === null);
+        if (missing.length) { alert(`${toPersianDigits(missing.length)} ستون موقعیت ندارند.`); return; }
+        let selected = getSelectedEmployees();
+        if (!selected.length) selected = employees;
+        if (!selected.length) { alert('لیست همکاران خالی است.'); return; }
+        const firstPage = selected.slice(0, tableConfig.numRows);
+        document.getElementById('previewEmployeeSelect').style.display = 'none';
+        drawTableFormPage(firstPage, tableConfig.startRowNumber, 2).then(dataURL => {
+            previewImgContainer.innerHTML = `<img class="preview-img" src="${dataURL}" alt="پیش‌نمایش جدول" />`;
+        });
+        previewModal.style.display = 'flex';
+        return;
+    }
+
+    document.getElementById('previewEmployeeSelect').style.display = 'block';
+    const missing = fields.filter(f => f.x === null || f.y === null);
+    if (missing.length) { alert(`${toPersianDigits(missing.length)} فیلد موقعیت ندارند.`); return; }
+    previewEmployeeSelect.innerHTML = '';
+    employees.forEach((emp, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx; opt.textContent = `${emp.firstName} ${emp.lastName}`;
+        previewEmployeeSelect.appendChild(opt);
+    });
+    if (!employees.length) { alert('لیست همکاران خالی است.'); return; }
+    renderSinglePreview();
+    previewModal.style.display = 'flex';
+});
+
+function renderSinglePreview() {
+    const idx = parseInt(previewEmployeeSelect.value || 0);
+    const emp = employees[idx];
+    if (!emp) return;
+    drawFormForEmployee(emp, 0, 2).then(dataURL => {
+        previewImgContainer.innerHTML = `<img class="preview-img" src="${dataURL}" alt="پیش‌نمایش" />`;
+    });
+}
+previewEmployeeSelect.addEventListener('change', renderSinglePreview);
+document.getElementById('previewCloseBtn').addEventListener('click', () => previewModal.style.display = 'none');
+
+// =====================================================================
+// تولید انبوه فرم‌ها
+// =====================================================================
+document.getElementById('generateBtn').addEventListener('click', async function() {
+    if (!templateImage) { alert('تصویر قالب را بارگذاری کنید.'); return; }
+    const selected = getSelectedEmployees();
+    if (selected.length === 0) { alert('حداقل یک همکار را انتخاب کنید.'); return; }
+
+    if (templateType === 'table') {
+        const missing = columns.filter(c => c.x === null || c.y === null);
+        if (missing.length > 0) { alert(`${toPersianDigits(missing.length)} ستون موقعیت ندارند.`); return; }
+        clearGeneratedForms();
+        this.disabled = true; this.textContent = '⏳ در حال تولید...';
+        const pages = await generateTableForms(selected);
+        pages.forEach(item => { generatedForms.push(item); addOutputCard(item, generatedForms.length-1); });
+        this.disabled = false; this.textContent = '⚡ تولید جدول';
+        emptyMsg.style.display = 'none';
+        generatedCountSpan.textContent = `${toPersianDigits(generatedForms.length)} صفحه`;
+        return;
+    }
+
+    const missing = fields.filter(f => f.x === null || f.y === null);
+    if (missing.length > 0) { alert(`${toPersianDigits(missing.length)} فیلد موقعیت ندارند.`); return; }
+
+    clearGeneratedForms();
+    this.disabled = true; this.textContent = '⏳ در حال تولید...';
+
+    for (let i = 0; i < selected.length; i++) {
+        const emp = selected[i];
+        const dataURL = await drawFormForEmployee(emp, i, 2);
+        const fullName = `${emp.firstName} ${emp.lastName}`;
+        const item = { name: fullName, dataURL, employee: emp };
+        generatedForms.push(item);
+        addOutputCard(item, generatedForms.length-1);
+    }
+
+    this.disabled = false; this.textContent = '⚡ تولید فرم‌ها';
+    emptyMsg.style.display = 'none';
+    generatedCountSpan.textContent = `${toPersianDigits(generatedForms.length)} فرم`;
+});
+
+function addOutputCard(item, idx) {
+    const card = document.createElement('div');
+    card.className = 'form-card';
+    card.innerHTML = `
+        <div class="name-label">${item.name}</div>
+        <img src="${item.dataURL}" alt="${item.name}" />
+        <div>
+            <button class="btn-sm" data-idx="${idx}">⬇️ PNG</button>
+            <button class="btn-sm" data-idx="${idx}" data-pdf="true">📄 PDF</button>
+            <button class="btn-sm print" data-idx="${idx}">🖨️ چاپ</button>
+        </div>
+    `;
+    outputGrid.appendChild(card);
+    card.querySelectorAll('.btn-sm').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const it = generatedForms[parseInt(this.dataset.idx)];
+            if (this.classList.contains('print')) printGeneratedFormImage(it.dataURL);
+            else if (this.dataset.pdf === 'true') downloadPDF(it.dataURL, it.name);
+            else downloadImage(it.dataURL, `فرم_${it.name}.png`);
+        });
+    });
+}
+
+function downloadImage(dataURL, filename) {
+    const link = document.createElement('a');
+    link.href = dataURL; link.download = filename;
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+}
+
+function downloadPDF(dataURL, name) {
+    const img = new Image();
+    img.onload = function() {
+        const { jsPDF } = window.jspdf;
+        const orientation = img.width > img.height ? 'l' : 'p';
+        const pdf = new jsPDF(orientation, 'mm', 'a4');
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const ratio = Math.min(pageW / img.width, pageH / img.height);
+        const w = img.width * ratio, h = img.height * ratio;
+        pdf.addImage(dataURL, 'PNG', (pageW-w)/2, (pageH-h)/2, w, h);
+        pdf.save(`فرم_${name}.pdf`);
+    };
+    img.src = dataURL;
+}
+
+function printGeneratedFormImage(dataURL) {
+    const win = window.open('', '_blank');
+    win.document.write(`<html dir="rtl"><head><title>چاپ فرم</title><style>body{margin:0;} img{width:100%;}</style></head><body><img src="${dataURL}" onload="window.print();" /></body></html>`);
+    win.document.close();
+}
+
+document.getElementById('downloadAllBtn').addEventListener('click', function() {
+    if (generatedForms.length === 0) { alert('هیچ فرمی موجود نیست.'); return; }
+    const zip = new JSZip();
+    generatedForms.forEach(item => zip.file(`فرم_${item.name}.png`, item.dataURL.split(',')[1], { base64: true }));
+    zip.generateAsync({ type: 'blob' }).then(content => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(content); link.download = 'فرم‌ها.zip';
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    });
+});
+
+document.getElementById('downloadAllPdfBtn').addEventListener('click', function() {
+    if (generatedForms.length === 0) { alert('هیچ فرمی موجود نیست.'); return; }
+    const firstImg = new Image();
+    firstImg.onload = function() {
+        const { jsPDF } = window.jspdf;
+        const orientation = firstImg.width > firstImg.height ? 'l' : 'p';
+        const pdf = new jsPDF(orientation, 'mm', 'a4');
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        let loaded = 0;
+        const imgs = generatedForms.map(() => new Image());
+        generatedForms.forEach((item, i) => {
+            imgs[i].onload = function() {
+                loaded++;
+                if (loaded === generatedForms.length) {
+                    generatedForms.forEach((it, idx) => {
+                        const img = imgs[idx];
+                        const ratio = Math.min(pageW / img.width, pageH / img.height);
+                        const w = img.width * ratio, h = img.height * ratio;
+                        if (idx > 0) pdf.addPage();
+                        pdf.addImage(it.dataURL, 'PNG', (pageW-w)/2, (pageH-h)/2, w, h);
+                    });
+                    pdf.save(`فرم‌ها_${getTodayJalaliString()}.pdf`);
+                }
+            };
+            imgs[i].src = item.dataURL;
+        });
+    };
+    firstImg.src = generatedForms[0].dataURL;
+});
+
+document.getElementById('printAllBtn').addEventListener('click', function() {
+    if (generatedForms.length === 0) { alert('هیچ فرمی برای چاپ وجود ندارد.'); return; }
+    const win = window.open('', '_blank');
+    win.document.write(`<html dir="rtl"><head><title>چاپ گروهی</title><style>body{margin:0; padding:10px;} .page{page-break-after:always;} img{width:100%; max-width:800px; display:block; margin:0 auto;}</style></head><body>`);
+    generatedForms.forEach(item => win.document.write(`<div class="page"><img src="${item.dataURL}" /></div>`));
+    win.document.write('</body></html>');
+    win.document.close();
+    win.onload = function() { win.print(); };
+});
+
+document.getElementById('clearOutputBtn').addEventListener('click', clearGeneratedForms);
+function clearGeneratedForms() {
+    generatedForms = [];
+    outputGrid.innerHTML = '';
+    emptyMsg.style.display = 'block';
+    generatedCountSpan.textContent = '۰ فرم';
+}
+
+// =====================================================================
+// مقداردهی اولیه
+// =====================================================================
+initState();
+renderTemplateSelect();
+loadTemplateIntoUI(currentTemplateIndex);
+renderMembers();
+sampleTextInput.value = 'نمونه متن';
+
   </script>
 </body>
 </html>
