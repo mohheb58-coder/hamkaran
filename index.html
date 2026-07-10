@@ -1037,7 +1037,7 @@
 
   <script>
     const ADMIN_PASSWORD = "222564";
-    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxdVAs4__LTGortXAWTCSVC2JXIjuIkCvjR08g1mXrgTZPioEIccWOEib7J3SfnP9GSFA/exec";
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx1BnLw2mVpwmA8TlBFCgT3PDdu4HexRpv5F7NaXxAglnVA0oL91IBX9tQHwyZ2aK4pYQ/exec";
 
     let allStaff = [];
     let filteredStaff = [];
@@ -1093,32 +1093,31 @@
     }
 
     function getPhotoForRecord(record) {
-        // اگر عکس با موفقیت روی گوگل‌درایو آپلود و لینکش در شیت ذخیره شده باشد،
-        // همون لینک اولویت داره (روی همه‌ی دستگاه‌ها یکسان دیده می‌شه).
-        if (record && record.photoUrl) return record.photoUrl;
+        // اگر عکس روی گوگل‌شیت ذخیره شده باشد (ستون photoBase64)، همون اولویت داره
+        // (روی همه‌ی دستگاه‌ها یکسان دیده می‌شه). وگرنه از حافظه‌ی محلی همین مرورگر می‌خونیم.
+        if (record && record.photoBase64) return record.photoBase64;
         const key = photoKeyFor(record);
         if (!key) return null;
         try { return localStorage.getItem(key); } catch (e) { return null; }
     }
 
-    // آپلود عکس به گوگل‌درایو از طریق همون فراخوانی GET که بقیه‌ی برنامه استفاده می‌کنه
-    // (چون درخواست POST به وب‌اپ گوگل‌اسکریپت، به‌خاطر ریدایرکت داخلی گوگل، معمولاً
-    // بدنه‌اش گم می‌شه و به سرور نمی‌رسه؛ برای همین عکس رو تکه‌تکه با GET می‌فرستیم)
-    async function uploadPhotoToDrive(record, dataUrl) {
-        const key = record.personnelCode || record.nationalId;
-        if (!key || !dataUrl) return null;
-        const CHUNK_SIZE = 1200;
-        const totalChunks = Math.ceil(dataUrl.length / CHUNK_SIZE);
-        try {
-            for (let i = 0; i < totalChunks; i++) {
-                const chunk = dataUrl.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-                const json = await callAPI({ action: 'uploadPhotoChunk', key, chunkIndex: i, totalChunks, chunk });
-                if (!json || json.status !== 'success') { console.warn('خطا در آپلود بخشی از عکس:', json); return null; }
-            }
-            const finishJson = await callAPI({ action: 'uploadPhotoFinish', key, totalChunks });
-            if (!finishJson || finishJson.status !== 'success') { console.warn('خطا در تکمیل آپلود عکس:', finishJson); return null; }
-            return finishJson.photoUrl;
-        } catch (e) { console.warn('آپلود عکس به گوگل‌درایو ناموفق بود:', e); return null; }
+    // فشرده‌سازی عکس قبل از ارسال، تا هم داخل سلول گوگل‌شیت و هم داخل URL درخواست GET
+    // به‌راحتی جا بشه (حجم نهایی معمولاً چند کیلوبایته)
+    function _recompressForUpload(dataUrl, maxSize = 140, quality = 0.55) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = function () {
+                let { width, height } = img;
+                if (width > height && width > maxSize) { height = Math.round(height * maxSize / width); width = maxSize; }
+                else if (height > maxSize) { width = Math.round(width * maxSize / height); height = maxSize; }
+                const canvas = document.createElement('canvas');
+                canvas.width = width; canvas.height = height;
+                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = function () { resolve(dataUrl); }; // اگر نشد، همون نسخه‌ی اصلی رو بفرست
+            img.src = dataUrl;
+        });
     }
 
     function handlePhotoSelect(inputEl, formId) {
@@ -1413,8 +1412,8 @@
 
     async function loadAllData() {
       try {
-        const data = await callAPI({ action: 'getAll' });
-        allStaff = Array.isArray(data) ? data : [];
+        const res = await callAPI({ action: 'getAll' });
+        allStaff = (res && Array.isArray(res.data)) ? res.data : (Array.isArray(res) ? res : []);
         filteredStaff = [...allStaff];
         updateCounters();
         displaySearchResults();
@@ -1930,15 +1929,13 @@
       e.preventDefault();
       const data = collectFormData('teacherForm');
       try {
+        if (_pendingPhotoDataUrl.teacherForm) {
+          data.photoBase64 = await _recompressForUpload(_pendingPhotoDataUrl.teacherForm);
+        }
         const json = await callAPI({ action: 'create', ...data });
         if (json?.status==='success') {
-          let photoMsg = '';
-          if (_pendingPhotoDataUrl.teacherForm) {
-            savePhotoForRecord(data, _pendingPhotoDataUrl.teacherForm); // ذخیره محلی فوری
-            const url = await uploadPhotoToDrive(data, _pendingPhotoDataUrl.teacherForm); // همگام‌سازی با گوگل‌درایو/شیت
-            photoMsg = url ? ' (عکس هم آپلود شد ✅)' : ' (⚠️ آپلود عکس روی گوگل‌شیت ناموفق بود؛ فقط همین‌جا ذخیره شد)';
-          }
-          showToast('اطلاعات با موفقیت ثبت شد' + photoMsg,'success');
+          if (_pendingPhotoDataUrl.teacherForm) savePhotoForRecord(data, _pendingPhotoDataUrl.teacherForm); // ذخیره محلی هم برای نمایش سریع
+          showToast('اطلاعات با موفقیت ثبت شد','success');
           document.getElementById('teacherForm').reset();
           resetPhotoPreview('teacherForm');
           setTimeout(()=>{ loadStaffCountForMainPage(); loadAllData(); backToMain(); },1500);
@@ -1953,18 +1950,16 @@
       const key = data.personnelCode || data.nationalId;
       if (!key) { showToast('کد پرسنلی یا کد ملی الزامی است','warning'); return; }
       const action = currentIndex===-1 ? 'create' : 'update';
-      const params = { action, ...data };
-      if (action==='update') params.key = key;
       try {
+        if (_pendingPhotoDataUrl.adminForm) {
+          data.photoBase64 = await _recompressForUpload(_pendingPhotoDataUrl.adminForm);
+        }
+        const params = { action, ...data };
+        if (action==='update') params.key = key;
         const json = await callAPI(params);
         if (json?.status==='success') {
-          let photoMsg = '';
-          if (_pendingPhotoDataUrl.adminForm) {
-            savePhotoForRecord(data, _pendingPhotoDataUrl.adminForm); // ذخیره محلی فوری
-            const url = await uploadPhotoToDrive(data, _pendingPhotoDataUrl.adminForm); // همگام‌سازی با گوگل‌درایو/شیت
-            photoMsg = url ? ' (عکس هم آپلود شد ✅)' : ' (⚠️ آپلود عکس روی گوگل‌شیت ناموفق بود؛ فقط همین‌جا ذخیره شد)';
-          }
-          showToast(`اطلاعات با موفقیت ${action==='create'?'ثبت':'ویرایش'} شد` + photoMsg,'success');
+          if (_pendingPhotoDataUrl.adminForm) savePhotoForRecord(data, _pendingPhotoDataUrl.adminForm); // ذخیره محلی هم برای نمایش سریع
+          showToast(`اطلاعات با موفقیت ${action==='create'?'ثبت':'ویرایش'} شد`,'success');
           setTimeout(()=>{ loadStaffCountForMainPage(); loadAllData(); backToSearch(); },1000);
         } else showToast('خطا: '+(json?.message||'نامشخص'),'danger');
       } catch(err) { showToast('خطا در ارسال','danger'); }
