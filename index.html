@@ -439,9 +439,15 @@
           <button class="action-card ac-list" onclick="showStaffList()"><i class="fas fa-list"></i><span class="ac-title">لیست همکاران</span></button>
           <button class="action-card ac-generator" onclick="showFormGeneratorPage()"><i class="fas fa-file-signature"></i><span class="ac-title">تولید فرم‌های انبوه (ابلاغ)</span></button>
           <button class="action-card ac-print" onclick="printAllForms()"><i class="fas fa-print"></i><span class="ac-title">چاپ کلی فرم‌ها</span></button>
+          <button class="action-card ac-print" onclick="downloadAllFormsPdf()"><i class="fas fa-images"></i><span class="ac-title">دانلود کلی فرم‌ها (تصویر ZIP)</span></button>
           <button class="action-card ac-excel" onclick="exportStaffListExcel()"><i class="fas fa-file-excel"></i><span class="ac-title">خروجی اکسل</span></button>
+          <button class="action-card ac-excel" onclick="downloadAllStaffPhotosZip()"><i class="fas fa-images"></i><span class="ac-title">دانلود عکس همه (ZIP)</span></button>
           <button class="action-card ac-settings" onclick="showFieldSettingsPage()"><i class="fas fa-sliders-h"></i><span class="ac-title">تنظیمات فیلدهای فرم</span></button>
           <button class="action-card ac-back" onclick="backToPasswordPage()"><i class="fas fa-arrow-right"></i><span class="ac-title">بازگشت</span></button>
+        </div>
+        <div class="form-check" style="margin-top:14px;padding-right:6px;">
+          <input class="form-check-input" type="checkbox" id="includeMartyrHeader" checked>
+          <label class="form-check-label" for="includeMartyrHeader">نمایش عکس شهدا در هدر چاپ/دانلود کلی فرم‌ها</label>
         </div>
       </div>
 
@@ -569,6 +575,9 @@
         </button>
         <button class="btn-list-action btn-export-excel" onclick="exportStaffListExcel()">
           <i class="fas fa-file-excel"></i> خروجی اکسل
+        </button>
+        <button class="btn-list-action btn-export-excel" onclick="downloadAllStaffPhotosZip()">
+          <i class="fas fa-images"></i> دانلود عکس همه (ZIP)
         </button>
         <button class="btn-list-action btn-list-back" onclick="backToSearch()">
           <i class="fas fa-arrow-right"></i> بازگشت به جستجو
@@ -1030,6 +1039,7 @@
   <div id="toastArea" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -1037,7 +1047,7 @@
 
   <script>
     const ADMIN_PASSWORD = "222564";
-    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx1BnLw2mVpwmA8TlBFCgT3PDdu4HexRpv5F7NaXxAglnVA0oL91IBX9tQHwyZ2aK4pYQ/exec";
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyABIWKKO3o9EQIcijqzvAnLXlD9zL9t31qGOTigSDWQKJ_CYdTYx-WGrEgWHDwAqWBWw/exec";
 
     let allStaff = [];
     let filteredStaff = [];
@@ -1045,6 +1055,7 @@
 
     // ===== تعریف فیلدهای قابل انتخاب برای لیست =====
     const ALL_FIELDS = [
+      { key: 'photoBase64',      label: 'عکس',                  checked: true },
       { key: 'firstName',       label: 'نام',                  checked: true },
       { key: 'lastName',        label: 'نام خانوادگی',         checked: true },
       { key: 'nationalId',      label: 'کد ملی',               checked: true },
@@ -1602,7 +1613,7 @@
           <div class="martyrs-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
         </div>
         <div class="print-info">تاریخ چاپ: ${printDate} - ساعت: ${printTime}</div>
-        ${(() => { const photo = getPhotoForRecord(data); return photo ? `<div style="text-align:center;margin-bottom:12px;"><img src="${photo}" style="width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid #000;"></div>` : ''; })()}
+        ${(() => { const photo = getPhotoForRecord(data); return photo ? `<div style="text-align:right;margin-bottom:12px;padding-right:6px;"><img src="${photo}" style="width:75px;height:75px;border-radius:50%;object-fit:cover;border:2px solid #000;"></div>` : ''; })()}
         ${[
           ['نام',data.firstName],['کد پرسنلی',data.personnelCode],
           ['نام خانوادگی',data.lastName],['کد ملی',data.nationalId],
@@ -1635,6 +1646,7 @@
     // ===== چاپ کلی فرم‌ها =====
     function printAllForms() {
       if (!allStaff.length) { showToast('داده‌ای برای چاپ وجود ندارد', 'warning'); return; }
+      const includeMartyr = document.getElementById('includeMartyrHeader')?.checked !== false;
       const printDate = new Date().toLocaleDateString('fa-IR');
       const printTime = new Date().toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
       let html = `<html dir="rtl"><head><meta charset="utf-8"><style>
@@ -1643,7 +1655,7 @@
         .page-title{font-size:22px;font-weight:bold;margin-bottom:5px;}.page-subtitle{font-size:16px;color:#333;margin-bottom:10px;}
         .page-info{font-size:12px;color:#666;margin-bottom:20px;display:flex;justify-content:space-between;padding:0 10px;}
         .print-all-container{border:1px solid #000;padding:15px;margin-bottom:20px;page-break-inside:avoid;}
-        .staff-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid #000;}
+        .staff-header{display:flex;align-items:center;justify-content:${includeMartyr ? 'space-between' : 'center'};margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid #000;}
         .staff-image{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #000;flex-shrink:0;overflow:hidden;}
         .staff-title-container{text-align:center;flex-grow:1;padding:0 15px;}
         .staff-name{font-size:16px;font-weight:bold;margin:0;}.staff-details{font-size:12px;margin:3px 0 0 0;color:#666;}
@@ -1661,12 +1673,14 @@
       <div class="page-info"><div>تعداد فرم‌ها: ${allStaff.length} فرم</div><div>تاریخ چاپ: ${printDate} - ساعت: ${printTime}</div></div></div>`;
       allStaff.forEach((s,i)=>{
         if (i>0&&i%2===0) html+='<div class="page-break"></div>';
+        const personalPhoto = getPhotoForRecord(s);
         html+=`<div class="print-all-container">
           <div class="staff-header">
-            <div class="staff-image"><img src="${getPhotoForRecord(s) || 'https://i.imgur.com/eCxFZCM.jpeg'}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+            ${includeMartyr ? `<div class="staff-image"><img src="https://i.imgur.com/eCxFZCM.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>` : ''}
             <div class="staff-title-container"><h3 class="staff-name">${s.firstName||''} ${s.lastName||''}</h3><p class="staff-details">کد پرسنلی: ${s.personnelCode||'–'} | کد ملی: ${s.nationalId||'–'}</p></div>
-            <div class="staff-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+            ${includeMartyr ? `<div class="staff-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>` : ''}
           </div>
+          ${personalPhoto ? `<div style="text-align:right;margin-bottom:10px;padding-right:6px;"><img src="${personalPhoto}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #000;"></div>` : ''}
           ${[['نام',s.firstName],['کد پرسنلی',s.personnelCode],['نام خانوادگی',s.lastName],['کد ملی',s.nationalId],
              ['نام پدر',s.fatherName],['جنسیت',s.gender],['محل صدور',s.issuePlace],['محل تولد',s.birthPlace],
              ['تاریخ تولد',formatDateField(s.birthDate)],['وضعیت تأهل',s.maritalStatus],
@@ -1684,6 +1698,95 @@
       const w=window.open('','_blank','width=900,height=700');
       w.document.write(html); w.document.close();
       setTimeout(()=>w.print(),500);
+    }
+
+    // ===== دانلود کلی فرم‌ها به‌صورت تصویر (هر همکار یک عکس، همه در یک ZIP) =====
+    async function downloadAllFormsPdf() {
+      if (!allStaff.length) { showToast('داده‌ای برای دانلود وجود ندارد', 'warning'); return; }
+      const includeMartyr = document.getElementById('includeMartyrHeader')?.checked !== false;
+      showToast(`در حال آماده‌سازی تصاویر برای ${allStaff.length} نفر... کمی صبر کنید`, 'info');
+
+      const hiddenHost = document.createElement('div');
+      hiddenHost.style.cssText = 'position:fixed;left:-9999px;top:0;width:760px;background:#fff;direction:rtl;font-family:Vazirmatn,Tahoma,Arial;';
+      document.body.appendChild(hiddenHost);
+
+      const style = document.createElement('style');
+      style.textContent = `
+        .pdf-form-container{border:1px solid #000;padding:15px;background:#fff;}
+        .pdf-staff-header{display:flex;align-items:center;justify-content:${includeMartyr ? 'space-between' : 'center'};margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid #000;}
+        .pdf-staff-image{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #000;flex-shrink:0;overflow:hidden;}
+        .pdf-staff-title{text-align:center;flex-grow:1;padding:0 15px;}
+        .pdf-staff-name{font-size:16px;font-weight:bold;margin:0;}
+        .pdf-staff-details{font-size:12px;margin:3px 0 0 0;color:#666;}
+        .pdf-row{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+        .pdf-field{border:1px solid #000;padding:6px;display:flex;font-size:11px;}
+        .pdf-field-label{font-weight:bold;width:40%;text-align:right;padding-left:8px;}
+        .pdf-field-value{width:60%;text-align:right;border-left:1px solid #000;padding-right:6px;}
+        .pdf-approval-line{display:flex;justify-content:space-between;margin-top:20px;}
+        .pdf-approval-space{width:180px;border-bottom:1px solid #000;text-align:center;padding-bottom:4px;font-size:10px;}
+      `;
+
+      try {
+        const zip = new JSZip();
+        const usedNames = {};
+
+        for (let i = 0; i < allStaff.length; i++) {
+          const s = allStaff[i];
+          const personalPhoto = getPhotoForRecord(s);
+          hiddenHost.innerHTML = '';
+          hiddenHost.appendChild(style);
+          const container = document.createElement('div');
+          container.className = 'pdf-form-container';
+          container.innerHTML = `
+            <div class="pdf-staff-header">
+              ${includeMartyr ? `<div class="pdf-staff-image"><img src="https://i.imgur.com/eCxFZCM.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>` : ''}
+              <div class="pdf-staff-title"><h3 class="pdf-staff-name">${s.firstName||''} ${s.lastName||''}</h3><p class="pdf-staff-details">کد پرسنلی: ${s.personnelCode||'–'} | کد ملی: ${s.nationalId||'–'}</p></div>
+              ${includeMartyr ? `<div class="pdf-staff-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>` : ''}
+            </div>
+            ${personalPhoto ? `<div style="text-align:right;margin-bottom:10px;"><img src="${personalPhoto}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #000;"></div>` : ''}
+            ${[['نام',s.firstName],['کد پرسنلی',s.personnelCode],['نام خانوادگی',s.lastName],['کد ملی',s.nationalId],
+               ['نام پدر',s.fatherName],['جنسیت',s.gender],['محل صدور',s.issuePlace],['محل تولد',s.birthPlace],
+               ['تاریخ تولد',formatDateField(s.birthDate)],['وضعیت تأهل',s.maritalStatus],
+               ['تعداد فرزندان',s.childrenCount],['سمت',s.position],['نوع استخدام',s.employmentType],['مدرک تحصیلی',s.degree],
+               ['رشته تحصیلی',s.major],['سابقه',s.experienceYears],['نوع اشتغال',s.dutyType],['پایه',s.grade],
+               ['شماره کلاس',s.classNumber],['رابط',s.liaison],['شماره حساب',s.salaryAccount],['نوع بیمه',s.insuranceType],
+               ['نام همسر',s.spouseName],['شغل همسر',s.spouseJob],['شماره همراه',s.mobile],['شماره تلفن',s.phone],
+               ['کد پستی',s.postalCode],['نام تاییدکننده',s.approverName],['تاریخ تایید',formatDateField(s.approveDate)],['آدرس',s.address]
+            ].reduce((acc,[l,v],idx)=>{if(idx%2===0)acc+='<div class="pdf-row">';acc+=`<div class="pdf-field"><div class="pdf-field-label">${l}</div><div class="pdf-field-value">${v||''}</div></div>`;if(idx%2===1)acc+='</div>';return acc;},'')}
+            <div class="pdf-approval-line"><div class="pdf-approval-space">امضاء کارمند</div><div class="pdf-approval-space">امضاء مسئول</div></div>
+          `;
+          hiddenHost.appendChild(container);
+
+          // صبر کوتاه تا عکس‌ها (شهدا/عکس پرسنلی) کامل بارگذاری بشن
+          await new Promise(res => setTimeout(res, 100));
+          const canvas = await html2canvas(container, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+          const imgData = canvas.toDataURL('image/png');
+          const base64Data = imgData.split(',')[1];
+
+          let baseName = [s.firstName, s.lastName].filter(Boolean).join('_') || s.personnelCode || s.nationalId || `فرم_${i+1}`;
+          baseName = baseName.replace(/[\\/:*?"<>|]/g, '');
+          let fileName = `${baseName}.png`;
+          if (usedNames[fileName] !== undefined) {
+            usedNames[fileName]++;
+            fileName = `${baseName}_${usedNames[fileName]}.png`;
+          } else {
+            usedNames[fileName] = 0;
+          }
+          zip.file(fileName, base64Data, { base64: true });
+        }
+
+        const content = await zip.generateAsync({ type: 'blob' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(content);
+        link.download = `فرم‌های_همکاران_${new Date().toLocaleDateString('fa-IR')}.zip`;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        showToast(`فایل ZIP شامل ${allStaff.length} تصویر آماده شد`, 'success');
+      } catch (err) {
+        console.warn('خطا در ساخت تصاویر:', err);
+        showToast('خطا در ساخت فایل ZIP', 'danger');
+      } finally {
+        document.body.removeChild(hiddenHost);
+      }
     }
 
     // ===== جهت چاپ =====
@@ -1754,22 +1857,24 @@
       const selected = getSelectedFields();
       const thead = document.querySelector('#staffTable thead tr');
       const tbody = document.getElementById('staffTableBody');
-      thead.innerHTML = '<th>#</th><th>عکس</th>' + selected.map(f => `<th>${f.label}</th>`).join('');
+      thead.innerHTML = '<th>#</th>' + selected.map(f => `<th>${f.label}</th>`).join('');
       document.getElementById('listCountBadge').textContent = `${allStaff.length} نفر`;
       if (!allStaff.length) {
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="${selected.length+2}"><i class="fas fa-database" style="font-size:30px;margin-bottom:10px;opacity:0.3;display:block;"></i>داده‌ای بارگذاری نشده</td></tr>`;
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="${selected.length+1}"><i class="fas fa-database" style="font-size:30px;margin-bottom:10px;opacity:0.3;display:block;"></i>داده‌ای بارگذاری نشده</td></tr>`;
         return;
       }
       if (!selected.length) {
-        tbody.innerHTML = `<tr class="empty-row"><td colspan="2">هیچ ستونی انتخاب نشده</td></tr>`;
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="1">هیچ ستونی انتخاب نشده</td></tr>`;
         return;
       }
       tbody.innerHTML = allStaff.map((s, i) => {
-        const photo = getPhotoForRecord(s);
-        const photoCell = photo
-          ? `<td><img src="${photo}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;"></td>`
-          : `<td><i class="fas fa-user-circle" style="font-size:22px;color:#cbd5e1;"></i></td>`;
-        return `<tr><td>${i+1}</td>${photoCell}${selected.map(f => {
+        return `<tr><td>${i+1}</td>${selected.map(f => {
+          if (f.key === 'photoBase64') {
+            const photo = getPhotoForRecord(s);
+            return photo
+              ? `<td><img src="${photo}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;"></td>`
+              : `<td><i class="fas fa-user-circle" style="font-size:22px;color:#cbd5e1;"></i></td>`;
+          }
           const val = ['birthDate','approveDate'].includes(f.key) ? formatDateField(s[f.key]) : (s[f.key] || '–');
           return `<td>${val}</td>`;
         }).join('')}</tr>`;
@@ -1795,8 +1900,8 @@
 
     // ===== خروجی اکسل لیست همکاران =====
     function exportStaffListExcel() {
-      const selected = getSelectedFields();
-      if (!selected.length) { showToast('حداقل یک ستون انتخاب کنید', 'warning'); return; }
+      const selected = getSelectedFields().filter(f => f.key !== 'photoBase64');
+      if (!selected.length) { showToast('حداقل یک ستون (غیر از عکس) انتخاب کنید', 'warning'); return; }
       if (!allStaff.length)  { showToast('داده‌ای برای خروجی وجود ندارد', 'warning'); return; }
       const rows = allStaff.map((s, i) => {
         const row = { '#': i + 1 };
@@ -1810,6 +1915,46 @@
       XLSX.utils.book_append_sheet(wb, ws, 'لیست همکاران');
       XLSX.writeFile(wb, `لیست_همکاران_${new Date().toLocaleDateString('fa-IR')}.xlsx`);
       showToast('خروجی اکسل با موفقیت ساخته شد', 'success');
+    }
+
+    // ===== دانلود عکس همه‌ی همکاران به‌صورت یک فایل ZIP =====
+    async function downloadAllStaffPhotosZip() {
+      if (!allStaff.length) { showToast('داده‌ای برای خروجی وجود ندارد', 'warning'); return; }
+
+      const withPhoto = allStaff
+        .map(s => ({ s, photo: getPhotoForRecord(s) }))
+        .filter(x => x.photo);
+
+      if (!withPhoto.length) { showToast('هیچ همکاری عکس ثبت‌شده ندارد', 'warning'); return; }
+
+      showToast(`در حال آماده‌سازی ${withPhoto.length} عکس...`, 'info');
+
+      const zip = new JSZip();
+      const usedNames = {};
+      withPhoto.forEach(({ s, photo }) => {
+        const match = /^data:image\/([a-zA-Z]+);base64,(.+)$/.exec(photo);
+        if (!match) return;
+        const ext = match[1] === 'jpeg' ? 'jpg' : match[1];
+        const base64Data = match[2];
+        let baseName = [s.firstName, s.lastName].filter(Boolean).join('_') || s.personnelCode || s.nationalId || 'بدون‌نام';
+        baseName = baseName.replace(/[\\/:*?"<>|]/g, '');
+        let fileName = `${baseName}.${ext}`;
+        if (usedNames[fileName] !== undefined) {
+          usedNames[fileName]++;
+          fileName = `${baseName}_${usedNames[fileName]}.${ext}`;
+        } else {
+          usedNames[fileName] = 0;
+        }
+        zip.file(fileName, base64Data, { base64: true });
+      });
+
+      zip.generateAsync({ type: 'blob' }).then(content => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(content);
+        link.download = `عکس_همکاران_${new Date().toLocaleDateString('fa-IR')}.zip`;
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        showToast(`فایل ZIP شامل ${withPhoto.length} عکس آماده شد`, 'success');
+      }).catch(() => showToast('خطا در ساخت فایل ZIP', 'danger'));
     }
 
     // ===== مودال افزودن فیلد =====
@@ -1860,6 +2005,7 @@
       const selected = getSelectedFields();
       if (!selected.length) { showToast('حداقل یک ستون انتخاب کنید', 'warning'); return; }
       if (!allStaff.length)  { showToast('داده‌ای برای چاپ وجود ندارد', 'warning'); return; }
+      const includeMartyr = document.getElementById('includeMartyrHeader')?.checked !== false;
 
       const printDate = new Date().toLocaleDateString('fa-IR');
       const printTime = new Date().toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
@@ -1869,7 +2015,7 @@
       const html = `<html dir="rtl"><head><meta charset="utf-8"><title>لیست همکاران</title><style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:Vazirmatn,Tahoma,Arial;}
         body{font-size:11px;line-height:1.4;padding:10px;background:white;}
-        .print-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:3px solid #333;}
+        .print-header{display:flex;align-items:center;justify-content:${includeMartyr ? 'space-between' : 'center'};margin-bottom:18px;padding-bottom:12px;border-bottom:3px solid #333;}
         .martyrs-image{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #333;flex-shrink:0;overflow:hidden;}
         .title-block{text-align:center;flex-grow:1;padding:0 15px;}
         .title-block h1{font-size:18px;font-weight:bold;margin:0 0 4px 0;}
@@ -1887,9 +2033,9 @@
         @media print{body{padding:5mm;}@page{size:${pageSize};margin:8mm;}}
       </style></head><body>
         <div class="print-header">
-          <div class="martyrs-image"><img src="https://i.imgur.com/eCxFZCM.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+          ${includeMartyr ? `<div class="martyrs-image"><img src="https://i.imgur.com/eCxFZCM.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>` : ''}
           <div class="title-block"><h1>مدرسه شهیدان نیاسری 1</h1><h2>لیست همکاران</h2></div>
-          <div class="martyrs-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+          ${includeMartyr ? `<div class="martyrs-image"><img src="https://i.imgur.com/VAsoxgf.jpeg" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>` : ''}
         </div>
         <div class="meta">
           <span>تعداد کل: ${allStaff.length} نفر</span>
@@ -1907,6 +2053,10 @@
               <tr>
                 <td>${i+1}</td>
                 ${selected.map(f=>{
+                  if (f.key === 'photoBase64') {
+                    const photo = getPhotoForRecord(s);
+                    return photo ? `<td style="text-align:center;"><img src="${photo}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;"></td>` : `<td style="text-align:center;">–</td>`;
+                  }
                   const v=['birthDate','approveDate'].includes(f.key)?formatDateField(s[f.key]):(s[f.key]||'');
                   return `<td>${v}</td>`;
                 }).join('')}
