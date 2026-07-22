@@ -890,8 +890,10 @@
                 <div id="fieldsContainer"></div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
                     <button class="btn btn-outline" id="addFieldBtn" style="font-size:0.8rem; padding:6px 16px;">➕ افزودن فیلد</button>
+                    <button class="btn btn-outline" id="addCheckboxFieldBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e67e22; color:#e67e22;">☑️ افزودن چک‌باکس</button>
                     <button class="btn btn-outline" id="removeFieldBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e74c3c; color:#e74c3c;">➖ حذف آخرین</button>
                 </div>
+                <div class="instruction-box" style="font-size:0.78rem;">☑️ <strong>چک‌باکس:</strong> برای فرم‌هایی که چند گزینه (مثلاً چند درس یا چند نوع مأموریت) دارند: یک فیلد در لیست همکاران بسازید که مقدارش برای هرکس یکی از آن گزینه‌ها باشد. سپس برای هر گزینه یک «چک‌باکس» جدا اضافه کنید: فیلد منبع و مقدار مورد انتظار را تنظیم کنید و روی محل چک‌باکس مربوطه در تصویر کلیک کنید. فقط وقتی مقدار فیلد آن فرد با «مقدار مورد انتظار» یکسان باشد، علامت زده می‌شود.</div>
             </div>
 
             <div id="tableColumnsPanel" style="display:none;">
@@ -914,6 +916,7 @@
                 <div id="columnsContainer"></div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
                     <button class="btn btn-outline" id="addColumnBtn" style="font-size:0.8rem; padding:6px 16px;">➕ افزودن ستون</button>
+                    <button class="btn btn-outline" id="addCheckboxColumnBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e67e22; color:#e67e22;">☑️ افزودن چک‌باکس</button>
                     <button class="btn btn-outline" id="removeColumnBtn" style="font-size:0.8rem; padding:6px 16px; border-color:#e74c3c; color:#e74c3c;">➖ حذف آخرین</button>
                 </div>
                 <div class="instruction-box">💡 برای هر ستون، فقط موقعیت آن در <strong>ردیف اول</strong> جدول را با کلیک مشخص کنید. بقیه ردیف‌ها با «ارتفاع ردیف» خودکار محاسبه می‌شوند و به‌صورت خطوط راهنما نمایش داده می‌شوند.</div>
@@ -969,6 +972,15 @@
                 <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
                 <button class="btn btn-outline" id="exportExcelBtn" style="font-size:0.75rem; padding:5px 14px;">📤 خروجی اکسل</button>
             </div>
+            <div class="toolbar-line mt-10" style="align-items:center; background:#eef4fb; border-radius:14px; padding:8px 12px;">
+                <span style="font-size:0.78rem; font-weight:bold; color:#1e3c72; white-space:nowrap;">🎯 فیلتر:</span>
+                <select id="filterFieldSelect" style="padding:5px 10px; border-radius:10px; border:1px solid #d0d9e6; font-size:0.78rem;"></select>
+                <span style="font-size:0.85rem;">=</span>
+                <select id="filterValueSelect" style="padding:5px 10px; border-radius:10px; border:1px solid #d0d9e6; font-size:0.78rem; min-width:100px;"></select>
+                <button class="btn btn-outline" id="addFilterBtn" style="font-size:0.75rem; padding:5px 14px;">➕ افزودن فیلتر</button>
+                <button class="btn btn-outline" id="clearFiltersBtn" style="font-size:0.75rem; padding:5px 14px; border-color:#e74c3c; color:#e74c3c;">🧹 پاک کردن فیلترها</button>
+            </div>
+            <div id="activeFiltersRow" style="display:none; margin:6px 0 4px; flex-wrap:wrap; gap:6px;"></div>
             <div id="customFieldsChipsRow" style="display:none; margin-bottom:10px; background:#fef9e6; border:1px solid #f1c40f; border-radius:14px; padding:8px 14px;">
                 <button type="button" id="customFieldsToggleBtn" style="background:none; border:none; cursor:pointer; width:100%; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:bold; color:#5d4e2a; padding:4px 0;">
                     <span>🏷️ فیلدهای دلخواه (<span id="customFieldsCountLabel">۰</span>) — برای مشاهده و حذف بزنید</span>
@@ -2279,6 +2291,7 @@ let fixedFields = [];
 let tableConfig = { numRows:26, startRowNumber:1, rowHeight:40 };
 let templateType = 'single';
 let employeeCustomFields = []; // فیلدهای دلخواه که کاربر برای همکاران تعریف می‌کند (مثل تاریخ تولد، سابقه)
+let activeFilters = []; // فیلترهای فعال روی لیست همکاران؛ هرکدام {fieldId, label, value} — با AND با هم ترکیب می‌شوند
 // تعریف ستون‌های ثابت لیست همکاران + امکان جابه‌جایی ترتیب نمایش آن‌ها
 const MEMBER_FIELD_DEFS = {
     firstName:  { label: 'نام', placeholder: '' },
@@ -2585,6 +2598,53 @@ function renderFields() {
 
         const div = document.createElement('div');
         div.className = 'field-group';
+
+        if (field.fieldType === 'checkbox') {
+            div.innerHTML = `
+                <span style="font-size:0.72rem; font-weight:bold; color:#e67e22; white-space:nowrap;">☑️ چک‌باکس</span>
+                <select class="cb-source" data-index="${index}">
+                    <option value="">— فیلد منبع —</option>
+                    <option value="position" ${field.source==='position'?'selected':''}>سمت</option>
+                    <option value="note" ${field.source==='note'?'selected':''}>یادداشت/تاریخ</option>
+                    ${customFieldOptionsHtml(field.source)}
+                </select>
+                <input type="text" class="cb-match" data-index="${index}" placeholder="مقدار مورد انتظار" value="${field.matchValue||''}" style="width:120px;" />
+                <input type="text" class="cb-mark" data-index="${index}" placeholder="علامت" value="${field.mark||'✔'}" style="width:45px; text-align:center;" title="نمادی که هنگام تطابق رسم می‌شود" />
+                <select class="field-font" data-index="${index}" title="فونت">${fontSelectHtml(index, field)}</select>
+                <input type="color" class="field-color" value="${field.color||'#1e3c72'}" title="رنگ علامت" />
+                <span class="coord-badge ${field.x!==null?'active':''}" data-index="${index}">${field.x!==null?'📍':'موقعیت'}</span>
+                <button class="clear-btn" data-index="${index}" style="font-size:0.7rem;">✖</button>
+            `;
+            fieldsContainer.appendChild(div);
+
+            div.querySelector('.cb-source').addEventListener('change', function() {
+                fields[index].source = this.value; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.cb-match').addEventListener('input', function() {
+                fields[index].matchValue = this.value; scheduleSave();
+            });
+            div.querySelector('.cb-mark').addEventListener('input', function() {
+                fields[index].mark = this.value || '✔'; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.field-font').addEventListener('change', function() {
+                fields[index].fontFamily = this.value; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.field-color').addEventListener('input', function() {
+                fields[index].color = this.value; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.coord-badge').addEventListener('click', function() {
+                if (field.x !== null) alert(`موقعیت این چک‌باکس: (${Math.round(field.x)}, ${Math.round(field.y)})\nبرای حذف، روی علامت آن در تصویر کلیک راست کنید.`);
+                else alert('برای تعیین موقعیت، روی محل چک‌باکس در تصویر کلیک کنید.');
+            });
+            div.querySelector('.clear-btn').addEventListener('click', function() {
+                const idx = parseInt(this.dataset.index);
+                if (fields.length <= 1) { alert('حداقل یک فیلد باید وجود داشته باشد.'); return; }
+                fields.splice(idx, 1);
+                renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+            });
+            return;
+        }
+
         div.innerHTML = `
             <select class="field-source" data-index="${index}">
                 <option value="firstName" ${field.source==='firstName'?'selected':''}>نام</option>
@@ -2695,6 +2755,53 @@ function renderColumns() {
 
         const div = document.createElement('div');
         div.className = 'field-group';
+
+        if (col.fieldType === 'checkbox') {
+            div.innerHTML = `
+                <span style="font-size:0.72rem; font-weight:bold; color:#e67e22; white-space:nowrap;">☑️ چک‌باکس</span>
+                <select class="cb-source" data-index="${index}">
+                    <option value="">— فیلد منبع —</option>
+                    <option value="position" ${col.source==='position'?'selected':''}>سمت</option>
+                    <option value="note" ${col.source==='note'?'selected':''}>یادداشت/تاریخ</option>
+                    ${customFieldOptionsHtml(col.source)}
+                </select>
+                <input type="text" class="cb-match" data-index="${index}" placeholder="مقدار مورد انتظار" value="${col.matchValue||''}" style="width:120px;" />
+                <input type="text" class="cb-mark" data-index="${index}" placeholder="علامت" value="${col.mark||'✔'}" style="width:45px; text-align:center;" title="نمادی که هنگام تطابق رسم می‌شود" />
+                <select class="field-font" data-index="${index}" title="فونت">${fontSelectHtml(index, col)}</select>
+                <input type="color" class="field-color" value="${col.color||'#1e3c72'}" title="رنگ علامت" />
+                <span class="coord-badge ${col.x!==null?'active':''}" data-index="${index}">${col.x!==null?'📍':'موقعیت ردیف اول'}</span>
+                <button class="clear-btn" data-index="${index}" style="font-size:0.7rem;">✖</button>
+            `;
+            columnsContainer.appendChild(div);
+
+            div.querySelector('.cb-source').addEventListener('change', function() {
+                columns[index].source = this.value; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.cb-match').addEventListener('input', function() {
+                columns[index].matchValue = this.value; scheduleSave();
+            });
+            div.querySelector('.cb-mark').addEventListener('input', function() {
+                columns[index].mark = this.value || '✔'; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.field-font').addEventListener('change', function() {
+                columns[index].fontFamily = this.value; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.field-color').addEventListener('input', function() {
+                columns[index].color = this.value; updateOverlay(); scheduleSave();
+            });
+            div.querySelector('.coord-badge').addEventListener('click', function() {
+                if (col.x !== null) alert(`موقعیت ردیف اول این چک‌باکس: (${Math.round(col.x)}, ${Math.round(col.y)})\nبرای حذف، روی علامت آن در تصویر کلیک راست کنید.`);
+                else alert('برای تعیین موقعیت، روی محل این چک‌باکس در ردیف اول تصویر کلیک کنید.');
+            });
+            div.querySelector('.clear-btn').addEventListener('click', function() {
+                const idx = parseInt(this.dataset.index);
+                if (columns.length <= 1) { alert('حداقل یک ستون باید وجود داشته باشد.'); return; }
+                columns.splice(idx, 1);
+                renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
+            });
+            return;
+        }
+
         div.innerHTML = `
             <select class="field-source" data-index="${index}">
                 <option value="rowNumber" ${col.source==='rowNumber'?'selected':''}>🔢 ردیف خودکار</option>
@@ -2781,6 +2888,10 @@ document.getElementById('addColumnBtn').addEventListener('click', function() {
     columns.push({ id:'c'+Date.now(), source:'custom', value:'', x:null, y:null, fontSize:22, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', label:'ستون جدید' });
     renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
 });
+document.getElementById('addCheckboxColumnBtn').addEventListener('click', function() {
+    columns.push({ id:'c'+Date.now(), fieldType:'checkbox', source:'', matchValue:'', mark:'✔', value:'', x:null, y:null, fontSize:20, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', label:'چک‌باکس جدید' });
+    renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
 document.getElementById('removeColumnBtn').addEventListener('click', function() {
     if (columns.length <= 1) { alert('حداقل یک ستون باید باقی بماند.'); return; }
     columns.pop(); renderColumns(); updateOverlay(); updateCoordStatus(); scheduleSave();
@@ -2857,6 +2968,7 @@ document.getElementById('removeFixedFieldBtn').addEventListener('click', functio
 // لایه نمایش روی تصویر (overlay) و درگ‌اند‌دراپ
 // =====================================================================
 function sampleValueForField(field) {
+    if (field.fieldType === 'checkbox') return field.mark || '✔';
     if (field.source === 'custom') return field.value || 'نمونه';
     if (field.source === 'sequenceNumber') return toPersianDigits((field.value||'') + (field.startNumber||1));
     if (field.source === 'currentDate') return getTodayJalaliString();
@@ -2962,7 +3074,7 @@ function updateOverlay() {
 
         const label = document.createElement('div');
         label.className = 'item-label';
-        label.textContent = `ف${idx+1}`;
+        label.textContent = field.fieldType === 'checkbox' ? `☑${idx+1}` : `ف${idx+1}`;
         el.appendChild(label);
 
         const sizeHint = document.createElement('div');
@@ -3089,6 +3201,7 @@ function updateTableOverlay(scaleX, scaleY) {
 }
 
 function sampleValueForColumn(col) {
+    if (col.fieldType === 'checkbox') return col.mark || '✔';
     if (col.source === 'custom') return col.value || 'نمونه';
     if (col.source === 'currentDate') return getTodayJalaliString();
     if (col.source === 'rowNumber') return toPersianDigits(tableConfig.startRowNumber);
@@ -3400,6 +3513,11 @@ document.getElementById('addFieldBtn').addEventListener('click', function() {
     renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
 });
 
+document.getElementById('addCheckboxFieldBtn').addEventListener('click', function() {
+    fields.push({ id:'f'+Date.now(), fieldType:'checkbox', source:'', matchValue:'', mark:'✔', value:'', x:null, y:null, fontSize:26, color:'#1e3c72', fontFamily:"'B Nazanin'", align:'center', startNumber:1, label:'چک‌باکس جدید' });
+    renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
+});
+
 document.getElementById('removeFieldBtn').addEventListener('click', function() {
     if (fields.length <= 1) { alert('حداقل یک فیلد باید باقی بماند.'); return; }
     fields.pop(); renderFields(); updateOverlay(); updateCoordStatus(); scheduleSave();
@@ -3444,12 +3562,19 @@ window.addEventListener('resize', debounce(updateOverlay, 200));
 // لیست همکاران — جدول قابل ویرایش مستقیم + جستجو
 // =====================================================================
 function matchesSearch(emp, term) {
+    if (!matchesFilters(emp)) return false;
     if (!term) return true;
     term = term.trim().toLowerCase();
     const builtinValues = Object.keys(MEMBER_FIELD_DEFS).map(k => emp[k]);
     const customValues = employeeCustomFields.map(cf => emp[cf.id]);
     return builtinValues.concat(customValues)
         .some(v => (v||'').toString().toLowerCase().includes(term));
+}
+
+// فقط کسانی که مقدار فیلترهای فعال را دقیقاً دارند عبور می‌کنند (AND بین همه فیلترها)
+function matchesFilters(emp) {
+    if (!activeFilters.length) return true;
+    return activeFilters.every(f => (emp[f.fieldId]||'').toString().trim() === f.value.trim());
 }
 
 function deleteCustomField(cfId) {
@@ -3531,6 +3656,8 @@ function moveEmployeeRow(index, action) {
 
 function renderMembers() {
     syncMemberColumnOrder();
+    populateFilterFieldSelect();
+    renderActiveFilterChips();
     // ساخت سرصفحه: انتخاب (اول) • # • ستون‌های قابل‌جابه‌جایی • حذف (آخر)
     const headerRow = document.getElementById('membersHeaderRow');
     let headerHtml = `<th style="width:50px;">انتخاب</th><th style="width:36px;">#</th>`;
@@ -3633,6 +3760,63 @@ document.getElementById('deselectAllBtn').addEventListener('click', function() {
     employees.forEach(e => e._checked = false); renderMembers();
 });
 
+// ---- فیلتر بر اساس فیلد ----
+const filterFieldSelect = document.getElementById('filterFieldSelect');
+const filterValueSelect = document.getElementById('filterValueSelect');
+const activeFiltersRow = document.getElementById('activeFiltersRow');
+
+function populateFilterFieldSelect() {
+    const prevValue = filterFieldSelect.value;
+    filterFieldSelect.innerHTML = '<option value="">— فیلد —</option>' +
+        memberColumnOrder.map(key => {
+            const def = getMemberColumnDef(key);
+            return def ? `<option value="${key}">${def.label}</option>` : '';
+        }).join('');
+    if (memberColumnOrder.includes(prevValue)) filterFieldSelect.value = prevValue;
+    populateFilterValueSelect();
+}
+
+function populateFilterValueSelect() {
+    const fieldId = filterFieldSelect.value;
+    if (!fieldId) { filterValueSelect.innerHTML = '<option value="">— مقدار —</option>'; return; }
+    const values = [...new Set(employees.map(e => (e[fieldId]||'').toString().trim()).filter(Boolean))].sort();
+    filterValueSelect.innerHTML = '<option value="">— مقدار —</option>' + values.map(v => `<option value="${v}">${v}</option>`).join('');
+}
+
+filterFieldSelect.addEventListener('change', populateFilterValueSelect);
+
+document.getElementById('addFilterBtn').addEventListener('click', function() {
+    const fieldId = filterFieldSelect.value, value = filterValueSelect.value;
+    if (!fieldId || !value) { alert('یک فیلد و یک مقدار برای فیلتر انتخاب کنید.'); return; }
+    const def = getMemberColumnDef(fieldId);
+    if (!def) return;
+    if (activeFilters.some(f => f.fieldId === fieldId && f.value === value)) return; // تکراری
+    activeFilters.push({ fieldId, label: def.label, value });
+    renderMembers();
+});
+
+document.getElementById('clearFiltersBtn').addEventListener('click', function() {
+    activeFilters = [];
+    renderMembers();
+});
+
+function renderActiveFilterChips() {
+    if (!activeFilters.length) { activeFiltersRow.style.display = 'none'; activeFiltersRow.innerHTML = ''; return; }
+    activeFiltersRow.style.display = 'flex';
+    activeFiltersRow.innerHTML = activeFilters.map((f, i) => `
+        <span style="background:#1e3c72; color:#fff; border-radius:20px; padding:4px 10px; font-size:0.75rem; display:inline-flex; align-items:center; gap:6px;">
+            ${f.label}: ${f.value}
+            <button data-i="${i}" class="remove-filter-chip" style="background:none; border:none; color:#fff; cursor:pointer; font-weight:bold;">✖</button>
+        </span>
+    `).join('');
+    activeFiltersRow.querySelectorAll('.remove-filter-chip').forEach(btn => {
+        btn.addEventListener('click', function() {
+            activeFilters.splice(parseInt(this.dataset.i), 1);
+            renderMembers();
+        });
+    });
+}
+
 document.getElementById('addCustomFieldBtn').addEventListener('click', function() {
     const label = prompt('نام فیلد جدید را وارد کنید (مثلاً: تاریخ تولد، سابقه کار، مدرک تحصیلی):');
     if (!label || !label.trim()) return;
@@ -3698,16 +3882,31 @@ document.getElementById('importExcelInput').addEventListener('change', function(
             if (!rows.length) { alert('فایل خالی است یا قابل خواندن نیست.'); return; }
             const keyMap = { 'نام':'firstName', 'نام خانوادگی':'lastName', 'کد ملی':'nationalId', 'کد پرسنلی':'code', 'شماره':'number', 'سمت':'position', 'یادداشت/تاریخ':'note', 'یادداشت':'note' };
             employeeCustomFields.forEach(cf => { keyMap[cf.label] = cf.id; });
+
+            // برای هر ستونی که شناخته‌شده نیست (نه در فیلدهای ثابت بالا و نه در فیلدهای دلخواه قبلی)،
+            // به‌جای نادیده گرفتنش، یک فیلد دلخواه جدید به‌طور خودکار ساخته می‌شود — یعنی هر ستون اضافه‌ای
+            // که در اکسل باشد (مثلاً «پایه»، «کلاس»، «درس») هم خودکار به لیست فیلدها اضافه می‌شود.
+            const allHeaders = [];
+            rows.forEach(row => Object.keys(row).forEach(k => { if (k.trim() && !allHeaders.includes(k)) allHeaders.push(k); }));
+            allHeaders.forEach(header => {
+                const label = header.trim();
+                if (keyMap[label]) return; // قبلاً شناخته شده (ثابت یا دلخواه قبلی)
+                const cf = { id: 'cf' + Date.now() + Math.floor(Math.random()*100000), label };
+                employeeCustomFields.push(cf);
+                keyMap[label] = cf.id;
+            });
+
             const imported = rows.map(row => {
                 const emp = { firstName:'', lastName:'', nationalId:'', code:'', number:'', position:'', note:'' };
                 Object.keys(row).forEach(k => { const mapped = keyMap[k.trim()]; if (mapped) emp[mapped] = String(row[k]).trim(); });
                 return emp;
             }).filter(e => e.firstName || e.lastName);
-            if (!imported.length) { alert('ستون‌های شناخته‌شده‌ای پیدا نشد. ستون‌های مورد انتظار: نام، نام خانوادگی، کد ملی، کد پرسنلی، شماره'); return; }
+            if (!imported.length) { alert('ستون‌های شناخته‌شده‌ای پیدا نشد. حداقل یکی از ستون‌های «نام» یا «نام خانوادگی» باید در فایل باشد.'); return; }
             const mode = confirm(`${imported.length} نفر پیدا شد. برای «جایگزینی لیست فعلی» تایید و برای «افزودن به لیست فعلی» انصراف بزنید.`);
             if (mode) employees = imported; else employees = employees.concat(imported);
+            syncMemberColumnOrder();
             renderMembers(); scheduleSave();
-            alert('ورود اطلاعات با موفقیت انجام شد.');
+            alert('ورود اطلاعات با موفقیت انجام شد. ستون‌های شناخته‌نشده هم به‌صورت خودکار به‌عنوان فیلد دلخواه اضافه شدند.');
         } catch (err) { alert('خطا در خواندن فایل: ' + err.message); }
     };
     reader.readAsBinaryString(file);
@@ -3777,6 +3976,18 @@ function drawFormForEmployee(emp, sequenceIndex, scale) {
     ctx.drawImage(templateImage, 0, 0);
 
     fields.forEach(f => {
+        if (f.fieldType === 'checkbox') {
+            if (f.x === null || f.y === null || !f.source) return;
+            const empVal = f.source.startsWith('cf:') ? (emp[f.source.slice(3)] || '') : (emp[f.source] || '');
+            const matches = String(empVal).trim() !== '' && String(empVal).trim() === String(f.matchValue||'').trim();
+            if (!matches) return;
+            ctx.font = `bold ${f.fontSize}px ${f.fontFamily || "'B Nazanin'"}, Tahoma, sans-serif`;
+            ctx.textAlign = f.align || 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = f.color || '#1e3c72';
+            ctx.fillText(f.mark || '✔', f.x, f.y);
+            return;
+        }
         let text = '';
         if (f.source === 'custom') text = f.value || '';
         else if (f.source === 'fullName') text = (emp.firstName||'') + ' ' + (emp.lastName||'');
@@ -3839,6 +4050,18 @@ function drawTableFormPage(employeesOnPage, startRowNumberForPage, scale, pageIn
             const y = baseY + tableConfig.rowHeight * rowIdx;
             columns.forEach(col => {
                 if (col.x === null || col.y === null) return;
+                if (col.fieldType === 'checkbox') {
+                    if (!col.source) return;
+                    const empVal = col.source.startsWith('cf:') ? (emp[col.source.slice(3)] || '') : (emp[col.source] || '');
+                    const matches = String(empVal).trim() !== '' && String(empVal).trim() === String(col.matchValue||'').trim();
+                    if (!matches) return;
+                    ctx.font = `bold ${col.fontSize}px ${col.fontFamily || "'B Nazanin'"}, Tahoma, sans-serif`;
+                    ctx.textAlign = col.align || 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = col.color || '#1e3c72';
+                    ctx.fillText(col.mark || '✔', col.x, y);
+                    return;
+                }
                 const text = columnValueForEmployee(col, emp, startRowNumberForPage + rowIdx);
                 if (!text) return;
                 ctx.font = `bold ${col.fontSize}px ${col.fontFamily || "'B Nazanin'"}, Tahoma, sans-serif`;
@@ -3904,6 +4127,7 @@ async function generateTableForms(selected) {
 const previewModal = document.getElementById('previewModal');
 const previewEmployeeSelect = document.getElementById('previewEmployeeSelect');
 const previewImgContainer = document.getElementById('previewImgContainer');
+let previewList = []; // لیست افرادی که واقعاً در دراپ‌داون پیش‌نمایش نشان داده می‌شوند (فقط انتخاب‌شده‌ها، یا همه در صورت نبود انتخاب)
 
 document.getElementById('previewOneBtn').addEventListener('click', function() {
     if (!templateImage) { alert('ابتدا تصویر قالب را بارگذاری کنید.'); return; }
@@ -3926,20 +4150,26 @@ document.getElementById('previewOneBtn').addEventListener('click', function() {
     document.getElementById('previewEmployeeSelect').style.display = 'block';
     const missing = fields.filter(f => f.x === null || f.y === null);
     if (missing.length) { alert(`${toPersianDigits(missing.length)} فیلد موقعیت ندارند.`); return; }
+
+    // فقط افراد تیک‌خورده در پیش‌نمایش نشان داده می‌شوند؛ اگر هیچ‌کس تیک نخورده، همه نشان داده می‌شوند
+    let selected = getSelectedEmployees();
+    if (!selected.length) selected = employees;
+    if (!selected.length) { alert('لیست همکاران خالی است.'); return; }
+    previewList = selected;
+
     previewEmployeeSelect.innerHTML = '';
-    employees.forEach((emp, idx) => {
+    previewList.forEach((emp, idx) => {
         const opt = document.createElement('option');
         opt.value = idx; opt.textContent = `${emp.firstName} ${emp.lastName}`;
         previewEmployeeSelect.appendChild(opt);
     });
-    if (!employees.length) { alert('لیست همکاران خالی است.'); return; }
     renderSinglePreview();
     previewModal.style.display = 'flex';
 });
 
 function renderSinglePreview() {
     const idx = parseInt(previewEmployeeSelect.value || 0);
-    const emp = employees[idx];
+    const emp = previewList[idx];
     if (!emp) return;
     drawFormForEmployee(emp, 0, 2).then(dataURL => {
         previewImgContainer.innerHTML = `<img class="preview-img" src="${dataURL}" alt="پیش‌نمایش" />`;
